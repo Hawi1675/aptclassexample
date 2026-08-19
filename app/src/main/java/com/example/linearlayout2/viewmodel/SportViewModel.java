@@ -122,6 +122,7 @@ public class SportViewModel extends ViewModel {
         player.setPointsAvg(points != null ? points : 0.0);
         player.setReboundsAvg(rebounds != null ? rebounds : 0.0);
         player.setAssistsAvg(assists != null ? assists : 0.0);
+        player.setHonors(doc.getString("honors"));
 
         return player;
     }
@@ -149,6 +150,13 @@ public class SportViewModel extends ViewModel {
             } else {
                 errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to update stats");
             }
+        });
+    }
+
+    public void updatePlayerHonors(String id, String honors) {
+        repository.updatePlayerHonors(id, honors).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) fetchPlayers();
+            else errorMessage.setValue("Failed to update honors");
         });
     }
 

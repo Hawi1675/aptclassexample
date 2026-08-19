@@ -1,145 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/white"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/surfaceVariant"
-            app:navigationIcon="?attr/homeAsUpIndicator"
-            app:navigationIconTint="@color/white"
-            app:title="Player Registration"
-            app:titleTextColor="@color/white" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="28dp">
-
-        <ImageView
-            android:id="@+id/registrationIcon"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_launcher_foreground"
-            android:contentDescription="Registration Icon"
-            app:tint="@color/primary" />
-
-        <TextView
-            android:id="@+id/registrationTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Join the Team"
-            android:textColor="@color/primary"
-            android:textSize="32sp"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:id="@+id/txtCategoryLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Category: Male Basketball"
-            android:textColor="@color/secondary"
-            android:textSize="18sp"
-            android:textStyle="italic"
-            android:layout_gravity="center"
-            android:layout_marginTop="8dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Full Name"
-            android:textColor="@color/primary"
-            android:textStyle="bold"
-            android:layout_marginTop="32dp" />
-
-        <EditText
-            android:id="@+id/editPlayerName"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:hint="Enter your full name"
-            android:textColor="@color/black"
-            android:textColorHint="#999999"
-            android:padding="12dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/input_bg_light"
-            android:inputType="textPersonName"
-            android:autofillHints="name" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Playing Position"
-            android:textColor="@color/primary"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp" />
-
-        <EditText
-            android:id="@+id/editPosition"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:hint="e.g. Forward, Midfielder"
-            android:textColor="@color/black"
-            android:textColorHint="#999999"
-            android:padding="12dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/input_bg_light"
-            android:inputType="text" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select School"
-            android:textColor="@color/primary"
-            android:textSize="18sp"
-            android:layout_marginTop="16dp"
-            android:textStyle="bold"/>
-
-        <Spinner
-            android:id="@+id/selectSchool"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/input_bg_light"
-            android:entries="@array/schools" />
-
-        <Button
-            android:id="@+id/btnSubmitRegistration"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="40dp"
-            android:stateListAnimator="@animator/button_click"
-            android:text="Submit Application"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:textSize="18sp"
-            android:backgroundTint="@color/primary"/>
-
-        <ProgressBar
-            android:id="@+id/registrationProgress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:visibility="gone"
-            android:indeterminateTint="@color/primary"
-            android:layout_marginTop="16dp" />
-
-        </LinearLayout>
-    </LinearLayout>
-</ScrollView>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F4F6FA" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="64dp" android:background="@android:color/transparent" app:navigationIcon="?attr/homeAsUpIndicator" app:navigationIconTint="#17213D" app:title="Apply for Team" app:titleTextColor="#17213D" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16dp" android:orientation="vertical" android:padding="10dp" android:background="@drawable/application_card_bg">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Full Name" android:textColor="#17213D" android:textSize="11sp" android:textStyle="bold" />
+<EditText android:id="@+id/editPlayerName" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:hint="Marcus Carter" android:textColor="#17213D" android:textColorHint="#6B7280" android:padding="10dp" android:background="@drawable/application_field_bg" android:inputType="textPersonName" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="School ID" android:textColor="#17213D" android:textSize="11sp" android:textStyle="bold" />
+<EditText android:id="@+id/editSchoolId" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:hint="SU-2024-8902" android:textColor="#17213D" android:textColorHint="#6B7280" android:padding="10dp" android:background="@drawable/application_field_bg" android:inputType="text" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gender" android:textColor="#17213D" android:textSize="11sp" android:textStyle="bold" /><TextView android:id="@+id/genderValue" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:gravity="center_vertical" android:padding="10dp" android:text="Male" android:textColor="#17213D" android:background="@drawable/application_field_bg" /></LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sport" android:textColor="#17213D" android:textSize="11sp" android:textStyle="bold" /><TextView android:id="@+id/sportValue" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:gravity="center_vertical" android:padding="10dp" android:text="Basketball" android:textColor="#17213D" android:background="@drawable/application_field_bg" /></LinearLayout></LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="School" android:textColor="#17213D" android:textSize="11sp" android:textStyle="bold" /><Spinner android:id="@+id/selectSchool" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:background="@drawable/application_field_bg" android:entries="@array/schools" /></LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Position" android:textColor="#17213D" android:textSize="11sp" android:textStyle="bold" /><EditText android:id="@+id/editPosition" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:hint="Point Guard" android:textColor="#17213D" android:textColorHint="#6B7280" android:padding="10dp" android:background="@drawable/application_field_bg" android:inputType="text" /></LinearLayout></LinearLayout>
+<TextView android:id="@+id/txtCategoryLabel" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" /><ImageView android:id="@+id/registrationIcon" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" /><TextView android:id="@+id/registrationTitle" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
+<Button android:id="@+id/btnSubmitRegistration" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="12dp" android:text="Submit Application" android:textAllCaps="false" android:textColor="@color/white" android:textSize="12sp" android:backgroundTint="#F5662B" /><ProgressBar android:id="@+id/registrationProgress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone" /></LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="APPLICATION STATUS FLOW" android:textColor="#6B7280" android:textSize="10sp" android:textStyle="bold" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16dp" android:text="●  Pending Review                 ●  Trial Scheduled\n\n●  Selected                              ●  Rejected" android:textColor="#6B7280" android:textSize="11sp" /></LinearLayout></ScrollView>

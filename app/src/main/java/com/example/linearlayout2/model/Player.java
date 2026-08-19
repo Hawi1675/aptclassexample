@@ -10,6 +10,7 @@ public class Player {
     private double pointsAvg;
     private double reboundsAvg;
     private double assistsAvg;
+    private String honors;
 
     public Player() {
         // Required for Firebase
@@ -52,4 +53,6 @@ public class Player {
 
     public double getAssistsAvg() { return assistsAvg; }
     public void setAssistsAvg(double assistsAvg) { this.assistsAvg = assistsAvg; }
+    public String getHonors() { return honors; }
+    public void setHonors(String honors) { this.honors = honors; }
 }

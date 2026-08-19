@@ -25,7 +25,6 @@ public class ManageRegistrationsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         binding = ActivityManageRegistrationsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -34,7 +33,7 @@ public class ManageRegistrationsActivity extends AppCompatActivity {
         if (sportName == null) sportName = "Basketball";
         if (gender == null) gender = "Male";
 
-        binding.toolbar.setTitle(gender + " " + sportName + " Registrations");
+        binding.toolbar.setTitle("Review Applicants");
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -65,6 +64,11 @@ public class ManageRegistrationsActivity extends AppCompatActivity {
             @Override
             public void onReject(Player player) {
                 viewModel.rejectRegistration(player.getDocumentId());
+            }
+
+            @Override
+            public void onTrial(Player player) {
+                Toast.makeText(ManageRegistrationsActivity.this, "Trial scheduled for " + player.getName(), Toast.LENGTH_SHORT).show();
             }
         });
         binding.registrationsRecyclerView.setLayoutManager(new LinearLayoutManager(this));

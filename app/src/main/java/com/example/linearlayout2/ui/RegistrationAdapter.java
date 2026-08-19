@@ -20,6 +20,7 @@ public class RegistrationAdapter extends RecyclerView.Adapter<RegistrationAdapte
     public interface OnRegistrationClickListener {
         void onApprove(Player player);
         void onReject(Player player);
+        void onTrial(Player player);
     }
 
     public void setOnRegistrationClickListener(OnRegistrationClickListener listener) {
@@ -68,6 +69,10 @@ public class RegistrationAdapter extends RecyclerView.Adapter<RegistrationAdapte
 
             binding.btnReject.setOnClickListener(v -> {
                 if (listener != null) listener.onReject(player);
+            });
+
+            binding.btnTrial.setOnClickListener(v -> {
+                if (listener != null) listener.onTrial(player);
             });
         }
     }

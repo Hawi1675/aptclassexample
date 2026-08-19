@@ -34,8 +34,10 @@ public class PlayerRegistrationActivity extends AppCompatActivity {
         if (sportName == null) sportName = "Basketball";
         if (gender == null) gender = "Male";
 
-        binding.toolbar.setTitle(sportName + " Registration");
+        binding.toolbar.setTitle("Apply for Team");
         binding.txtCategoryLabel.setText("Category: " + gender + " " + sportName);
+        binding.genderValue.setText(gender);
+        binding.sportValue.setText(sportName);
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -79,6 +81,7 @@ public class PlayerRegistrationActivity extends AppCompatActivity {
     private void savePlayer() {
         String name = binding.editPlayerName.getText().toString().trim();
         String position = binding.editPosition.getText().toString().trim();
+        String schoolId = binding.editSchoolId.getText().toString().trim();
 
         if (name.isEmpty()) {
             binding.editPlayerName.setError("Enter player name");
@@ -89,6 +92,12 @@ public class PlayerRegistrationActivity extends AppCompatActivity {
         if (position.isEmpty()) {
             binding.editPosition.setError("Enter playing position");
             binding.editPosition.requestFocus();
+            return;
+        }
+
+        if (schoolId.isEmpty()) {
+            binding.editSchoolId.setError("Enter school ID");
+            binding.editSchoolId.requestFocus();
             return;
         }
 

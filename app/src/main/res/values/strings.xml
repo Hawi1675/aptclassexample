@@ -1,11 +1,11 @@
 <resources>
-    <string name="app_name">linearlayout2</string>
+    <string name="app_name"></string>
     <string name="aboutBB">Basketball is a fast-paced team sport where two opposing squads of five players compete on a rectangular court. The primary objective is to score points by shooting the ball through an elevated hoop while adhering to strict dribbling and passing rules</string>
 
     <string name="login_title">Login</string>
     <string name="hint_email">Email</string>
     <string name="hint_password">Password</string>
-    <string name="btn_login">LOGIN</string>
+    <string name="btn_login">Sign In</string>
     <string name="forgot_password">Forgot Password</string>
     <string name="link_signup">Dont have an account? Click here to sign up</string>
 
@@ -49,5 +49,10 @@
         <item>School of Business</item>
         <item>School of Medicine</item>
         <item>School of Humanities</item>
+    </string-array>
+    <string-array name="teams">
+        <item>Varsity Elite</item>
+        <item>State Angels</item>
+        <item>Metro Hawks</item>
     </string-array>
 </resources>

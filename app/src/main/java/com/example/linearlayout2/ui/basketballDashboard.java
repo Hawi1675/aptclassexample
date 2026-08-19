@@ -43,7 +43,12 @@ public class basketballDashboard extends AppCompatActivity {
 
         binding.toolbar.setNavigationOnClickListener(v -> NavigationUtils.finishWithAnimation(this));
 
-        binding.cardApply.setOnClickListener(v -> startAction(applyToBasketballTeam.class));
+        binding.cardApply.setOnClickListener(v -> {
+            Intent intent = new Intent(this, PlayerRegistrationActivity.class);
+            intent.putExtra("EXTRA_SPORT_NAME", "Basketball");
+            intent.putExtra("EXTRA_GENDER", gender);
+            startActivity(intent);
+        });
         binding.cardPlayers.setOnClickListener(v -> startAction(ViewPlayersActivity.class));
         binding.cardResults.setOnClickListener(v -> startAction(ViewResultsActivity.class));
         binding.cardStandings.setOnClickListener(v -> startAction(StandingsActivity.class));

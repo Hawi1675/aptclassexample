@@ -1,5 +1,6 @@
 package com.example.linearlayout2.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -96,19 +97,21 @@ public class ViewPlayersActivity extends AppCompatActivity {
     }
 
     private void showPlayerDetails(Player player) {
-        new AlertDialog.Builder(this)
-                .setTitle("Player Details")
-                .setMessage("Name: " + player.getName() +
-                        "\nPosition: " + player.getPosition() +
-                        "\nGender: " + player.getGender() +
-                        "\nSchool: " + player.getSchool() +
-                        "\n\nStats:" +
-                        "\nGames Played: " + player.getGamesPlayed() +
-                        "\nPoints Avg: " + player.getPointsAvg() +
-                        "\nRebounds Avg: " + player.getReboundsAvg() +
-                        "\nAssists Avg: " + player.getAssistsAvg())
-                .setPositiveButton("Close", null)
-                .show();
+        Intent intent = new Intent(this, PlayerProfileActivity.class);
+        intent.putExtra("PLAYER_NAME", player.getName());
+        intent.putExtra("PLAYER_POSITION", player.getPosition());
+        intent.putExtra("PLAYER_GENDER", player.getGender());
+        intent.putExtra("PLAYER_SCHOOL", player.getSchool());
+        intent.putExtra("PLAYER_GAMES", player.getGamesPlayed());
+        intent.putExtra("PLAYER_POINTS", player.getPointsAvg());
+        intent.putExtra("PLAYER_REBOUNDS", player.getReboundsAvg());
+        intent.putExtra("PLAYER_ASSISTS", player.getAssistsAvg());
+        intent.putExtra("PLAYER_HONORS", player.getHonors());
+        intent.putExtra("PLAYER_ID", player.getDocumentId());
+        intent.putExtra("SPORT_NAME", getIntent().getStringExtra("EXTRA_SPORT_NAME"));
+        intent.putExtra("GENDER", getIntent().getStringExtra("EXTRA_GENDER"));
+        intent.putExtra("IS_ADMIN", "Admin".equals(authViewModel.getUserRole().getValue()));
+        startActivity(intent);
     }
 
     private void showUpdateStatsDialog(Player player) {

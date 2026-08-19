@@ -29,6 +29,7 @@
         <activity
             android:name=".ui.ViewPlayersActivity"
             android:exported="false" />
+        <activity android:name=".ui.PlayerProfileActivity" android:exported="false" />
         <activity
             android:name=".ui.ViewResultsActivity"
             android:exported="false" />

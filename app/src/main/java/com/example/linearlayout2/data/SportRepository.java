@@ -40,6 +40,7 @@ public class SportRepository {
         playerData.put("pointsAvg", player.getPointsAvg());
         playerData.put("reboundsAvg", player.getReboundsAvg());
         playerData.put("assistsAvg", player.getAssistsAvg());
+        playerData.put("honors", player.getHonors() == null ? "" : player.getHonors());
 
         return firestore.collection(getPlayersCollection()).add(playerData);
     }
@@ -83,6 +84,12 @@ public class SportRepository {
         updates.put("pointsAvg", points);
         updates.put("reboundsAvg", rebounds);
         updates.put("assistsAvg", assists);
+        return firestore.collection(getPlayersCollection()).document(id).update(updates);
+    }
+
+    public Task<Void> updatePlayerHonors(String id, String honors) {
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("honors", honors);
         return firestore.collection(getPlayersCollection()).document(id).update(updates);
     }
 

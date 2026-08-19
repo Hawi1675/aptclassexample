@@ -4,7 +4,7 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Vibrant Orange Palette -->
-    <color name="primary">#FF6D00</color> <!-- Vibrant Orange -->
+    <color name="primary">#FFFF5E00</color>
     <color name="onPrimary">#FFFFFF</color>
     <color name="primaryContainer">#FFAB40</color>
     <color name="onPrimaryContainer">#000000</color>
@@ -14,17 +14,20 @@
     <color name="secondaryContainer">#FFD180</color>
     <color name="onSecondaryContainer">#000000</color>
 
-    <color name="surface">#121212</color> <!-- Dark surface -->
+    <color name="surface">#FF0B132B</color>
     <color name="onSurface">#FFFFFF</color>
-    <color name="surfaceVariant">#2C2C2C</color>
+    <color name="surfaceVariant">#FF1C2541</color>
     <color name="onSurfaceVariant">#BDBDBD</color>
 
     <color name="error">#CF6679</color>
     <color name="onError">#000000</color>
 
-    <color name="usiu_grey">#D5D8DC</color>
-    <color name="dark_text">#1A1A1A</color>
+    <color name="usiu_grey">#FFF4F6FA</color>
+    <color name="dark_text">#FFFFFFFF</color>
+    <color name="field_surface">#FF1C2541</color>
+    <color name="muted_text">#FF6B7280</color>
+    <color name="warm_text">#FFFFF0E6</color>
 
-    <color name="gray_700">#444746</color>
-    <color name="gray_800">#1E1E1E</color>
+    <color name="gray_700">#FF6B7280</color>
+    <color name="gray_800">#FF1C2541</color>
 </resources>

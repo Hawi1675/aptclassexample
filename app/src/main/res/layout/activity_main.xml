@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/usiu_grey"
+    android:background="#0B132B"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,24 +12,49 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center"
+        android:gravity="center_horizontal"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp"
         tools:context=".ui.MainActivity">
 
         <ImageView
-            android:layout_width="250dp"
-            android:layout_height="250dp"
+            android:layout_width="56dp"
+            android:layout_height="30dp"
             android:src="@drawable/usiu_logo"
             android:contentDescription="App Logo"
-            android:layout_marginBottom="16dp" />
+            android:scaleType="centerInside"
+            android:background="@color/primary"
+            android:layout_marginTop="80dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/login_title"
+            android:text="STATE UNIVERSITY"
             android:textColor="@color/primary"
-            android:textSize="32sp"
+            android:textSize="11sp"
             android:textStyle="bold"
-            android:layout_gravity="center" />
+            android:letterSpacing="0.08"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SIGN IN"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="University Email"
+            android:textColor="@color/warm_text"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="28dp" />
 
         <EditText
             android:id="@+id/loginEmail"
@@ -37,16 +62,25 @@
             android:layout_height="54dp"
             android:layout_marginStart="32dp"
             android:layout_marginEnd="32dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="4dp"
             android:hint="@string/hint_email"
-            android:textColorHint="#666666"
-            android:textColor="@color/black"
+            android:textColorHint="@color/muted_text"
+            android:textColor="@color/white"
             android:padding="12dp"
             android:background="@drawable/input_bg_light"
-            android:drawableEnd="@android:drawable/ic_dialog_email"
-            android:drawableTint="@color/primary"
             android:inputType="textEmailAddress"
             android:autofillHints="emailAddress" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Password"
+            android:textColor="@color/warm_text"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="12dp" />
 
         <EditText
             android:id="@+id/loginPassword"
@@ -54,15 +88,13 @@
             android:layout_height="54dp"
             android:layout_marginStart="32dp"
             android:layout_marginEnd="32dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="4dp"
             android:hint="@string/hint_password"
             android:inputType="textPassword"
-            android:textColorHint="#666666"
-            android:textColor="@color/black"
+            android:textColorHint="@color/muted_text"
+            android:textColor="@color/white"
             android:padding="12dp"
             android:background="@drawable/input_bg_light"
-            android:drawableEnd="@android:drawable/ic_lock_lock"
-            android:drawableTint="@color/primary"
             android:autofillHints="password" />
 
         <Button
@@ -71,13 +103,14 @@
             android:layout_height="54dp"
             android:layout_marginStart="32dp"
             android:layout_marginEnd="32dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="20dp"
             android:text="@string/btn_login"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:stateListAnimator="@animator/button_click"
-            android:backgroundTint="@color/primary" />
+            android:backgroundTint="@color/primary"
+            android:textAllCaps="false" />
 
         <ProgressBar
             android:id="@+id/loginProgress"
@@ -91,19 +124,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/forgot_password"
-            android:textColor="@color/primary"
+            android:textColor="@color/muted_text"
             android:textSize="14sp"
             android:textStyle="bold"
             android:layout_gravity="end"
             android:layout_marginEnd="32dp"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="92dp" />
 
         <TextView
             android:id="@+id/linkToSignUpPage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/link_signup"
-            android:textColor="@color/dark_text"
+            android:text="Don't have an account? Sign Up"
+            android:textColor="@color/muted_text"
             android:textSize="14sp"
             android:textStyle="bold"
             android:layout_gravity="center"
