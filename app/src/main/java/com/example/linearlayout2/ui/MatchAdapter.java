@@ -16,6 +16,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
 
     private List<Match> matches = new ArrayList<>();
     private OnMatchClickListener listener;
+    private String userRole = "Student";
 
     public interface OnMatchClickListener {
         void onUpdateScoreClick(Match match);
@@ -24,6 +25,11 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
 
     public void setMatches(List<Match> matches) {
         this.matches = matches;
+        notifyDataSetChanged();
+    }
+
+    public void setUserRole(String role) {
+        this.userRole = role;
         notifyDataSetChanged();
     }
 
@@ -42,7 +48,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
     @Override
     public void onBindViewHolder(@NonNull MatchViewHolder holder, int position) {
         Match match = matches.get(position);
-        holder.bind(match);
+        holder.bind(match, userRole);
         holder.binding.btnUpdateScore.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onUpdateScoreClick(match);
@@ -68,12 +74,16 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
             this.binding = binding;
         }
 
-        public void bind(Match match) {
+        public void bind(Match match, String role) {
             binding.team1Name.setText(match.getTeam1());
             binding.team2Name.setText(match.getTeam2());
             binding.team1Score.setText(String.valueOf(match.getScore1()));
             binding.team2Score.setText(String.valueOf(match.getScore2()));
             binding.matchStatus.setText(match.getStatus());
+
+            boolean isAdmin = "Admin".equals(role);
+            binding.btnUpdateScore.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
+            binding.btnDeleteMatch.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
         }
     }
 }

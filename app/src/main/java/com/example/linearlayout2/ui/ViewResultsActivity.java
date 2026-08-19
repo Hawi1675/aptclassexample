@@ -19,12 +19,14 @@ import com.example.linearlayout2.R;
 import com.example.linearlayout2.databinding.ActivityViewResultsBinding;
 import com.example.linearlayout2.databinding.DialogUpdateScoreBinding;
 import com.example.linearlayout2.model.Match;
+import com.example.linearlayout2.viewmodel.AuthViewModel;
 import com.example.linearlayout2.viewmodel.BasketballViewModel;
 
 public class ViewResultsActivity extends AppCompatActivity {
 
     private ActivityViewResultsBinding binding;
     private BasketballViewModel viewModel;
+    private AuthViewModel authViewModel;
     private MatchAdapter adapter;
 
     @Override
@@ -41,12 +43,14 @@ public class ViewResultsActivity extends AppCompatActivity {
         });
 
         viewModel = new ViewModelProvider(this).get(BasketballViewModel.class);
+        authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         
         setupRecyclerView();
         setupObservers();
         setupListeners();
 
         viewModel.fetchMatches();
+        authViewModel.fetchUserRole();
     }
 
     private void setupRecyclerView() {
@@ -76,6 +80,13 @@ public class ViewResultsActivity extends AppCompatActivity {
     }
 
     private void setupObservers() {
+        authViewModel.getUserRole().observe(this, role -> {
+            if (role != null) {
+                adapter.setUserRole(role);
+                binding.fabAddMatch.setVisibility("Admin".equals(role) ? View.VISIBLE : View.GONE);
+            }
+        });
+
         viewModel.getMatchesList().observe(this, matches -> {
             binding.swipeRefreshLayout.setRefreshing(false);
             if (matches != null) {

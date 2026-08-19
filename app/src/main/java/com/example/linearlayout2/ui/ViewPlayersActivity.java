@@ -17,12 +17,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.linearlayout2.databinding.ActivityViewPlayersBinding;
 import com.example.linearlayout2.databinding.DialogUpdateStatsBinding;
 import com.example.linearlayout2.model.Player;
+import com.example.linearlayout2.viewmodel.AuthViewModel;
 import com.example.linearlayout2.viewmodel.BasketballViewModel;
 
 public class ViewPlayersActivity extends AppCompatActivity {
 
     private ActivityViewPlayersBinding binding;
     private BasketballViewModel viewModel;
+    private AuthViewModel authViewModel;
     private PlayerAdapter adapter;
 
     @Override
@@ -39,6 +41,7 @@ public class ViewPlayersActivity extends AppCompatActivity {
         });
 
         viewModel = new ViewModelProvider(this).get(BasketballViewModel.class);
+        authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         setupRecyclerView();
         setupSwipeToRefresh();
         setupObservers();
@@ -46,6 +49,7 @@ public class ViewPlayersActivity extends AppCompatActivity {
         binding.toolbar.setNavigationOnClickListener(v -> NavigationUtils.finishWithAnimation(this));
 
         viewModel.fetchPlayers();
+        authViewModel.fetchUserRole();
     }
 
     private void setupRecyclerView() {
@@ -129,6 +133,12 @@ public class ViewPlayersActivity extends AppCompatActivity {
     }
 
     private void setupObservers() {
+        authViewModel.getUserRole().observe(this, role -> {
+            if (role != null) {
+                adapter.setUserRole(role);
+            }
+        });
+
         viewModel.getPlayersList().observe(this, players -> {
             binding.swipeRefreshLayout.setRefreshing(false);
             if (players != null) {

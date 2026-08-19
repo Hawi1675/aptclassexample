@@ -16,6 +16,7 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
 
     private List<Player> players = new ArrayList<>();
     private OnPlayerClickListener listener;
+    private String userRole = "Student";
 
     public interface OnPlayerClickListener {
         void onPlayerClick(Player player);
@@ -25,6 +26,11 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
 
     public void setPlayers(List<Player> players) {
         this.players = players;
+        notifyDataSetChanged();
+    }
+
+    public void setUserRole(String role) {
+        this.userRole = role;
         notifyDataSetChanged();
     }
 
@@ -47,7 +53,7 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
     @Override
     public void onBindViewHolder(@NonNull PlayerViewHolder holder, int position) {
         Player player = players.get(position);
-        holder.bind(player);
+        holder.bind(player, userRole);
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onPlayerClick(player);
@@ -78,7 +84,7 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
             this.binding = binding;
         }
 
-        public void bind(Player player) {
+        public void bind(Player player, String role) {
             binding.playerName.setText(player.getName());
             binding.playerPosition.setText(player.getPosition());
             binding.playerGender.setText(player.getGender());
@@ -88,6 +94,10 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
             binding.txtPointsValue.setText(String.valueOf(player.getPointsAvg()));
             binding.txtReboundsValue.setText(String.valueOf(player.getReboundsAvg()));
             binding.txtAssistsValue.setText(String.valueOf(player.getAssistsAvg()));
+
+            boolean isAdmin = "Admin".equals(role);
+            binding.btnUpdateStats.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
+            binding.btnDeletePlayer.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
         }
     }
 }
