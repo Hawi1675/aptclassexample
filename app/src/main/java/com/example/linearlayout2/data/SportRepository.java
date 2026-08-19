@@ -93,6 +93,12 @@ public class SportRepository {
         return firestore.collection(getPlayersCollection()).document(id).update(updates);
     }
 
+    public Task<Void> updatePlayerBiography(String id, String biography) {
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("biography", biography);
+        return firestore.collection(getPlayersCollection()).document(id).update(updates);
+    }
+
     public Task<DocumentReference> addMatch(Match match) {
         return firestore.collection(getMatchesCollection()).add(match);
     }

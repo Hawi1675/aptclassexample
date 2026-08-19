@@ -107,6 +107,7 @@ public class ViewPlayersActivity extends AppCompatActivity {
         intent.putExtra("PLAYER_REBOUNDS", player.getReboundsAvg());
         intent.putExtra("PLAYER_ASSISTS", player.getAssistsAvg());
         intent.putExtra("PLAYER_HONORS", player.getHonors());
+        intent.putExtra("PLAYER_BIOGRAPHY", player.getBiography());
         intent.putExtra("PLAYER_ID", player.getDocumentId());
         intent.putExtra("SPORT_NAME", getIntent().getStringExtra("EXTRA_SPORT_NAME"));
         intent.putExtra("GENDER", getIntent().getStringExtra("EXTRA_GENDER"));

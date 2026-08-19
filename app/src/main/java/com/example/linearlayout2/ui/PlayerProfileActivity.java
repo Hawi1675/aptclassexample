@@ -24,7 +24,11 @@ public class PlayerProfileActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.profileName)).setText(name);
         ((TextView) findViewById(R.id.profilePosition)).setText(position + " • " + gender);
         ((TextView) findViewById(R.id.profileSchool)).setText(school);
-        ((TextView) findViewById(R.id.profileBio)).setText(name + " is a university athlete representing " + school + ". Their profile and performance information is shown below.");
+        TextView biographyView = findViewById(R.id.profileBio);
+        String biography = getIntent().getStringExtra("PLAYER_BIOGRAPHY");
+        biographyView.setText(biography == null || biography.trim().isEmpty()
+                ? name + " is a university athlete representing " + school + ". Their profile and performance information is shown below."
+                : biography);
         String honors = getIntent().getStringExtra("PLAYER_HONORS");
         TextView honorsView = findViewById(R.id.honorsValue);
         honorsView.setText(honors == null || honors.trim().isEmpty() ? "No honors recorded yet" : honors);
@@ -32,12 +36,34 @@ public class PlayerProfileActivity extends AppCompatActivity {
         if (getIntent().getBooleanExtra("IS_ADMIN", false)) {
             editHonors.setVisibility(android.view.View.VISIBLE);
             editHonors.setOnClickListener(v -> editHonors(honorsView));
+            Button editBiography = findViewById(R.id.editBiography);
+            editBiography.setVisibility(android.view.View.VISIBLE);
+            editBiography.setOnClickListener(v -> editBiography(biographyView));
         }
         ((TextView) findViewById(R.id.gamesValue)).setText(String.valueOf(getIntent().getIntExtra("PLAYER_GAMES", 0)));
         ((TextView) findViewById(R.id.pointsValue)).setText(format(getIntent().getDoubleExtra("PLAYER_POINTS", 0)));
         ((TextView) findViewById(R.id.assistsValue)).setText(format(getIntent().getDoubleExtra("PLAYER_ASSISTS", 0)));
         ((TextView) findViewById(R.id.reboundsValue)).setText(format(getIntent().getDoubleExtra("PLAYER_REBOUNDS", 0)));
         findViewById(R.id.profileBack).setOnClickListener(v -> finish());
+    }
+
+    private void editBiography(TextView biographyView) {
+        EditText input = new EditText(this);
+        input.setMinLines(4);
+        input.setGravity(android.view.Gravity.TOP);
+        input.setText(biographyView.getText());
+        input.setHint("Write a short player biography");
+        new AlertDialog.Builder(this).setTitle("Edit Player Biography").setView(input)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Save", (dialog, which) -> {
+                    String biography = input.getText().toString().trim();
+                    SportViewModel.Factory factory = new SportViewModel.Factory(
+                            getIntent().getStringExtra("SPORT_NAME"), getIntent().getStringExtra("GENDER"));
+                    new ViewModelProvider(this, factory).get(SportViewModel.class)
+                            .updatePlayerBiography(getIntent().getStringExtra("PLAYER_ID"), biography);
+                    biographyView.setText(biography);
+                    Toast.makeText(this, "Biography updated", Toast.LENGTH_SHORT).show();
+                }).show();
     }
 
     private String format(double value) { return String.format(java.util.Locale.US, "%.1f", value); }

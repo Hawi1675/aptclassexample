@@ -123,6 +123,7 @@ public class SportViewModel extends ViewModel {
         player.setReboundsAvg(rebounds != null ? rebounds : 0.0);
         player.setAssistsAvg(assists != null ? assists : 0.0);
         player.setHonors(doc.getString("honors"));
+        player.setBiography(doc.getString("biography"));
 
         return player;
     }
@@ -157,6 +158,13 @@ public class SportViewModel extends ViewModel {
         repository.updatePlayerHonors(id, honors).addOnCompleteListener(task -> {
             if (task.isSuccessful()) fetchPlayers();
             else errorMessage.setValue("Failed to update honors");
+        });
+    }
+
+    public void updatePlayerBiography(String id, String biography) {
+        repository.updatePlayerBiography(id, biography).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) fetchPlayers();
+            else errorMessage.setValue("Failed to update biography");
         });
     }
 
