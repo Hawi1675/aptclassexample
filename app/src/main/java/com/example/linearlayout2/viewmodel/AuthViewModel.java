@@ -18,6 +18,7 @@ public class AuthViewModel extends ViewModel {
     private final MutableLiveData<AuthResult> authResult = new MutableLiveData<>();
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
     private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
+    private final MutableLiveData<String> userRole = new MutableLiveData<>();
     
     private final MutableLiveData<String> verificationId = new MutableLiveData<>();
     private final MutableLiveData<Boolean> codeSent = new MutableLiveData<>(false);
@@ -29,16 +30,29 @@ public class AuthViewModel extends ViewModel {
     public LiveData<AuthResult> getAuthResult() { return authResult; }
     public LiveData<String> getErrorMessage() { return errorMessage; }
     public LiveData<Boolean> getIsLoading() { return isLoading; }
+    public LiveData<String> getUserRole() { return userRole; }
     public LiveData<String> getVerificationId() { return verificationId; }
     public LiveData<Boolean> getCodeSent() { return codeSent; }
+
+    public boolean isUserLoggedIn() {
+        return repository.isUserLoggedIn();
+    }
 
     public void signUp(String email, String password) {
         isLoading.setValue(true);
         repository.signUp(email, password).addOnCompleteListener(task -> {
-            isLoading.setValue(false);
-            if (task.isSuccessful()) {
-                authResult.setValue(task.getResult());
+            if (task.isSuccessful() && task.getResult() != null) {
+                String uid = task.getResult().getUser().getUid();
+                repository.createUserProfile(uid, email).addOnCompleteListener(dbTask -> {
+                    isLoading.setValue(false);
+                    if (dbTask.isSuccessful()) {
+                        authResult.setValue(task.getResult());
+                    } else {
+                        errorMessage.setValue("User created but profile setup failed");
+                    }
+                });
             } else {
+                isLoading.setValue(false);
                 errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Signup failed");
             }
         });
@@ -91,6 +105,17 @@ public class AuthViewModel extends ViewModel {
                 errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Verification failed");
             }
         });
+    }
+
+    public void fetchUserRole() {
+        String uid = repository.getCurrentUid();
+        if (uid != null) {
+            repository.getUserRole(uid).addOnCompleteListener(task -> {
+                if (task.isSuccessful() && task.getResult() != null) {
+                    userRole.setValue(task.getResult().getString("role"));
+                }
+            });
+        }
     }
 
     private void signInWithCredential(PhoneAuthCredential credential) {

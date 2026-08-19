@@ -6,16 +6,22 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.PhoneAuthOptions;
 import com.google.firebase.auth.PhoneAuthProvider;
 import com.google.firebase.auth.PhoneAuthCredential;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import android.app.Activity;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 public class AuthRepository {
     private final FirebaseAuth firebaseAuth;
+    private final FirebaseFirestore firestore;
 
     public AuthRepository() {
         this.firebaseAuth = FirebaseAuth.getInstance();
+        this.firestore = FirebaseFirestore.getInstance();
     }
 
     public Task<AuthResult> signUp(String email, String password) {
@@ -39,6 +45,21 @@ public class AuthRepository {
     public Task<AuthResult> signInWithPhone(String verificationId, String smsCode) {
         PhoneAuthCredential credential = PhoneAuthProvider.getCredential(verificationId, smsCode);
         return firebaseAuth.signInWithCredential(credential);
+    }
+
+    public Task<Void> createUserProfile(String uid, String email) {
+        Map<String, Object> user = new HashMap<>();
+        user.put("email", email);
+        user.put("role", "Student"); // Default role
+        return firestore.collection("Users").document(uid).set(user);
+    }
+
+    public Task<DocumentSnapshot> getUserRole(String uid) {
+        return firestore.collection("Users").document(uid).get();
+    }
+
+    public String getCurrentUid() {
+        return firebaseAuth.getCurrentUser() != null ? firebaseAuth.getCurrentUser().getUid() : null;
     }
 
     public void signOut() {

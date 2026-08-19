@@ -38,6 +38,13 @@ public class MainActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
+        // Firebase restores an authenticated session between app launches. Do not
+        // make returning users sign in again.
+        if (viewModel.isUserLoggedIn()) {
+            openDashboard();
+            return;
+        }
+
         setupObservers();
         setupListeners();
     }
@@ -46,8 +53,7 @@ public class MainActivity extends AppCompatActivity {
         viewModel.getAuthResult().observe(this, authResult -> {
             if (authResult != null) {
                 Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show();
-                NavigationUtils.startActivityWithAnimation(this, userDashboard.class);
-                finish();
+                openDashboard();
             }
         });
 
@@ -61,6 +67,11 @@ public class MainActivity extends AppCompatActivity {
             binding.loginProgress.setVisibility(isLoading ? View.VISIBLE : View.GONE);
             binding.loginButton.setEnabled(!isLoading);
         });
+    }
+
+    private void openDashboard() {
+        NavigationUtils.startActivityWithAnimation(this, userDashboard.class);
+        finish();
     }
 
     private void setupListeners() {

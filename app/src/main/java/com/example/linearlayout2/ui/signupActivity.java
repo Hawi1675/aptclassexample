@@ -44,7 +44,9 @@ public class signupActivity extends AppCompatActivity {
         viewModel.getAuthResult().observe(this, authResult -> {
             if (authResult != null) {
                 Toast.makeText(this, "Sign-up successful", Toast.LENGTH_SHORT).show();
-                NavigationUtils.startActivityWithAnimation(this, MainActivity.class);
+                // A successful registration is also a successful sign-in in
+                // Firebase, so take the user directly into the app.
+                NavigationUtils.startActivityWithAnimation(this, userDashboard.class);
                 finish();
             }
         });

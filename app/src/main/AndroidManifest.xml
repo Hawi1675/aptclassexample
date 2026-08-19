@@ -46,6 +46,18 @@
         <activity
             android:name=".ui.ManageRegistrationsActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.StandingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.LeagueStandingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.UniversityStandingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AchievementsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
