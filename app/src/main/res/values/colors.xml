@@ -3,30 +3,34 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Vibrant Orange Palette -->
-    <color name="primary">#FFFF5E00</color>
+    <!-- USIU-Africa inspired palette -->
+    <color name="primary">#FF2B3990</color>
     <color name="onPrimary">#FFFFFF</color>
-    <color name="primaryContainer">#FFAB40</color>
-    <color name="onPrimaryContainer">#000000</color>
+    <color name="primaryContainer">#FFE9EBFF</color>
+    <color name="onPrimaryContainer">#FF17205D</color>
 
     <color name="secondary">#FFFFFF</color>
     <color name="onSecondary">#000000</color>
-    <color name="secondaryContainer">#FFD180</color>
-    <color name="onSecondaryContainer">#000000</color>
+    <color name="secondaryContainer">#FFF7F6C9</color>
+    <color name="onSecondaryContainer">#FF303100</color>
 
-    <color name="surface">#FF0B132B</color>
+    <color name="surface">#FF151C4A</color>
     <color name="onSurface">#FFFFFF</color>
-    <color name="surfaceVariant">#FF1C2541</color>
+    <color name="surfaceVariant">#FF252F68</color>
     <color name="onSurfaceVariant">#BDBDBD</color>
 
     <color name="error">#CF6679</color>
     <color name="onError">#000000</color>
 
     <color name="usiu_grey">#FFF4F6FA</color>
-    <color name="dark_text">#FFFFFFFF</color>
-    <color name="field_surface">#FF1C2541</color>
+    <color name="dark_text">#FF17213D</color>
+    <color name="field_surface">#FFF0F2FA</color>
     <color name="muted_text">#FF6B7280</color>
-    <color name="warm_text">#FFFFF0E6</color>
+    <color name="warm_text">#FFFEFEEA</color>
+
+    <color name="usiu_yellow">#FFCDCB05</color>
+    <color name="usiu_blue">#FF2B3990</color>
+    <color name="surface_elevated">#FFFFFFFF</color>
 
     <color name="gray_700">#FF6B7280</color>
     <color name="gray_800">#FF1C2541</color>

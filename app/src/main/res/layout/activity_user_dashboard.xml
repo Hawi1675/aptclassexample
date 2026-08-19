@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6FA">
+    android:background="@color/usiu_grey">
 
     <ScrollView
         android:id="@+id/scrollView"
@@ -26,7 +26,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="start"
                 android:text="Select a Sport"
-                android:textColor="#17213D"
+                android:textColor="@color/dark_text"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -39,7 +39,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="Marcus Carter"
-                android:textColor="#17213D"
+                android:textColor="@color/dark_text"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:visibility="gone"
@@ -274,9 +274,19 @@
                     android:textSize="15sp"
                     android:visibility="gone" />
 
-            </LinearLayout>
+        </LinearLayout>
 
-            <!-- Basketball Card -->
+        <LinearLayout android:id="@+id/gamesContent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/txtTitle" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UPCOMING GAMES" android:textColor="#17213D" android:textSize="12sp" android:textStyle="bold"/><androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginTop="8dp" app:cardBackgroundColor="@color/white" app:cardCornerRadius="12dp"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Men's Basketball" android:textColor="#F5662B" android:textSize="11sp" android:textStyle="bold"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="State Owls  vs  Metro Hawks" android:textColor="#17213D" android:textSize="15sp" android:textStyle="bold"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="25 Aug  •  4:00 PM  •  Arena Hall" android:textColor="#6B7280" android:textSize="11sp"/></LinearLayout></androidx.cardview.widget.CardView></LinearLayout>
+
+        <LinearLayout android:id="@+id/newsContent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/txtTitle" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LATEST NEWS" android:textColor="#17213D" android:textSize="12sp" android:textStyle="bold"/><androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" app:cardBackgroundColor="@color/white" app:cardCornerRadius="12dp"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Basketball trials announced" android:textColor="#17213D" android:textSize="15sp" android:textStyle="bold"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Trials will be held Friday at the USIU Sports Complex." android:textColor="#6B7280" android:textSize="12sp"/></LinearLayout></androidx.cardview.widget.CardView></LinearLayout>
+
+        <Button android:id="@+id/addGameButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Add game" android:visibility="gone" />
+        <Button android:id="@+id/deleteGameButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Delete game" android:visibility="gone" />
+        <Button android:id="@+id/addNewsButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Add news" android:visibility="gone" />
+        <Button android:id="@+id/deleteNewsButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Delete news" android:visibility="gone" />
+
+        <Button android:id="@+id/editNewsButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Edit news" android:visibility="gone" />
+        <!-- Basketball Card -->
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardBasketball"
@@ -304,7 +314,7 @@
                         android:layout_width="70dp"
                         android:layout_height="70dp"
                         android:contentDescription="Basketball"
-                        android:src="@drawable/tigers_logo" />
+                        android:src="@drawable/usiu_logo" />
 
                     <TextView
                         android:layout_width="wrap_content"

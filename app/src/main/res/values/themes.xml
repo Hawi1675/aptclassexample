@@ -20,7 +20,9 @@
         <item name="android:windowLightNavigationBar">true</item>
 
         <!-- Window background -->
-        <item name="android:windowBackground">#F4F6FA</item>
+        <item name="android:windowBackground">@color/usiu_grey</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/usiu_yellow</item>
     </style>
 
     <style name="Theme.Linearlayout2" parent="Base.Theme.Linearlayout2" />
