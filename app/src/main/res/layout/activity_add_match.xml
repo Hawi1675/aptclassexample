@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal"
+        tools:context=".ui.AddMatchActivity">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_add_match"
+            android:textColor="@color/primary"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="48dp"
+            android:layout_marginTop="32dp"/>
+
+        <EditText
+            android:id="@+id/team1Input"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:hint="@string/hint_team1"
+            android:textColorHint="#999999"
+            android:textColor="@color/white"
+            android:padding="12dp"
+            android:background="@drawable/input_bg"
+            android:inputType="text"
+            android:autofillHints="name"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VS"
+            android:textColor="@color/white"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/team2Input"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:hint="@string/hint_team2"
+            android:textColorHint="#999999"
+            android:textColor="@color/white"
+            android:padding="12dp"
+            android:background="@drawable/input_bg"
+            android:inputType="text"
+            android:autofillHints="name"
+            android:layout_marginBottom="48dp"/>
+
+        <Button
+            android:id="@+id/btnAddMatch"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="@string/btn_create_fixture"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:stateListAnimator="@animator/button_click"
+            android:backgroundTint="@color/primary" />
+
+        <ProgressBar
+            android:id="@+id/addMatchProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:visibility="gone"
+            android:indeterminateTint="@color/primary" />
+
+    </LinearLayout>
+</ScrollView>

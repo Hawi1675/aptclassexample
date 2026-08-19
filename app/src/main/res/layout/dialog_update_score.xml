@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/team1Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="Team 1"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/editScore1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_team1"
+        android:inputType="number"
+        android:autofillHints="none"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/team2Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="Team 2"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/editScore2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_team2"
+        android:autofillHints="none"
+        android:inputType="number" />
+
+</LinearLayout>

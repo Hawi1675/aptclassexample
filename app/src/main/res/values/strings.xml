@@ -1,6 +1,48 @@
 <resources>
     <string name="app_name">linearlayout2</string>
     <string name="aboutBB">Basketball is a fast-paced team sport where two opposing squads of five players compete on a rectangular court. The primary objective is to score points by shooting the ball through an elevated hoop while adhering to strict dribbling and passing rules</string>
+
+    <string name="login_title">Login</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">LOGIN</string>
+    <string name="forgot_password">Forgot Password</string>
+    <string name="link_signup">Dont have an account? Click here to sign up</string>
+
+    <string name="signup_title">Sign Up Page</string>
+    <string name="hint_enter_email">Enter Email</string>
+    <string name="hint_enter_password">Enter Password</string>
+    <string name="btn_signup">Sign Up</string>
+    <string name="link_login">Already have an account? Click here to Login</string>
+
+    <string name="hint_phone">Phone Number (e.g., +254...)</string>
+    <string name="btn_send_otp">Send OTP</string>
+    <string name="hint_otp">Enter 6-digit OTP</string>
+    <string name="btn_verify_otp">Verify &amp; Sign Up</string>
+    <string name="toggle_phone_signup">Sign up with Phone instead</string>
+    <string name="toggle_email_signup">Sign up with Email instead</string>
+
+    <string name="registration_title">BB Player Registration</string>
+    <string name="hint_full_names">Add Full Names</string>
+    <string name="hint_playing_position">Playing Position</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="select_school_label">Select School</string>
+    <string name="btn_apply">Apply</string>
+    <string name="title_view_players">Registered Players</string>
+    <string name="empty_players">No players registered yet.</string>
+    <string name="title_view_results">Match Results</string>
+    <string name="results_placeholder">Match results will be displayed here.</string>
+    <string name="title_add_match">Schedule New Match</string>
+    <string name="hint_team1">Team 1 Name</string>
+    <string name="hint_team2">Team 2 Name</string>
+    <string name="btn_create_fixture">Create Fixture</string>
+    <string name="empty_matches">No matches scheduled yet.</string>
+    <string name="content_add_match">Add Match</string>
+    <string name="dialog_update_score">Update Match Score</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_cancel">Cancel</string>
+
     <string-array name="schools">
         <item>Select school</item>
         <item>School of Technology</item>

@@ -12,14 +12,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Linearlayout2" >
         <activity
-            android:name=".userDashboard"
+            android:name=".ui.userDashboard"
             android:exported="false" />
         <activity
-            android:name=".signupActivity"
+            android:name=".ui.signupActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
-            android:exported="true" >
+            android:name=".ui.MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -27,13 +27,25 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".basketballDashboard"
+            android:name=".ui.basketballDashboard"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".applyToBasketballTeam"
+            android:name=".ui.applyToBasketballTeam"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.ViewPlayersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ViewResultsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AddMatchActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ManageRegistrationsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

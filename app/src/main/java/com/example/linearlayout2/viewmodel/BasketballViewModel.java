@@ -1,0 +1,216 @@
+package com.example.linearlayout2.viewmodel;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import com.example.linearlayout2.data.BasketballRepository;
+import com.example.linearlayout2.model.Match;
+import com.example.linearlayout2.model.Player;
+import com.google.firebase.firestore.DocumentSnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class BasketballViewModel extends ViewModel {
+    private final BasketballRepository repository;
+    private final MutableLiveData<Boolean> isSuccess = new MutableLiveData<>();
+    private final MutableLiveData<List<Player>> playersList = new MutableLiveData<>();
+    private final MutableLiveData<List<Match>> matchesList = new MutableLiveData<>();
+    private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
+    private final MutableLiveData<List<Player>> registrationsList = new MutableLiveData<>();
+
+    public LiveData<List<Player>> getRegistrationsList() { return registrationsList; }
+
+    public BasketballViewModel() {
+        this.repository = new BasketballRepository();
+    }
+
+    public LiveData<Boolean> getIsSuccess() { return isSuccess; }
+    public LiveData<List<Player>> getPlayersList() { return playersList; }
+    public LiveData<List<Match>> getMatchesList() { return matchesList; }
+    public LiveData<String> getErrorMessage() { return errorMessage; }
+    public LiveData<Boolean> getIsLoading() { return isLoading; }
+
+    public void addPlayer(Player player) {
+        isLoading.setValue(true);
+        repository.addPlayer(player).addOnCompleteListener(task -> {
+            isLoading.setValue(false);
+            if (task.isSuccessful()) {
+                isSuccess.setValue(true);
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to add player");
+            }
+        });
+    }
+
+    public void addRegistration(Player player) {
+        isLoading.setValue(true);
+        repository.addRegistration(player).addOnCompleteListener(task -> {
+            isLoading.setValue(false);
+            if (task.isSuccessful()) {
+                isSuccess.setValue(true);
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to submit registration");
+            }
+        });
+    }
+
+    public void fetchRegistrations() {
+        isLoading.setValue(true);
+        repository.getRegistrations().addOnCompleteListener(task -> {
+            isLoading.setValue(false);
+            if (task.isSuccessful() && task.getResult() != null) {
+                List<Player> players = new ArrayList<>();
+                for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                    Player player = mapDocumentToPlayer(doc);
+                    players.add(player);
+                }
+                registrationsList.setValue(players);
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to fetch registrations");
+            }
+        });
+    }
+
+    public void approveRegistration(Player player) {
+        isLoading.setValue(true);
+        repository.addPlayer(player).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                repository.deleteRegistration(player.getDocumentId()).addOnCompleteListener(deleteTask -> {
+                    isLoading.setValue(false);
+                    if (deleteTask.isSuccessful()) {
+                        fetchRegistrations();
+                    } else {
+                        errorMessage.setValue("Player added but registration record cleanup failed");
+                    }
+                });
+            } else {
+                isLoading.setValue(false);
+                errorMessage.setValue("Failed to approve player");
+            }
+        });
+    }
+
+    public void rejectRegistration(String registrationId) {
+        isLoading.setValue(true);
+        repository.deleteRegistration(registrationId).addOnCompleteListener(task -> {
+            isLoading.setValue(false);
+            if (task.isSuccessful()) {
+                fetchRegistrations();
+            } else {
+                errorMessage.setValue("Failed to reject registration");
+            }
+        });
+    }
+
+    private Player mapDocumentToPlayer(DocumentSnapshot doc) {
+        Player player = new Player();
+        player.setDocumentId(doc.getId());
+        player.setName(doc.getString("Player Name"));
+        player.setPosition(doc.getString("Playing Position"));
+        player.setGender(doc.getString("Gender"));
+        player.setSchool(doc.getString("school"));
+
+        Long games = doc.getLong("gamesPlayed");
+        Double points = doc.getDouble("pointsAvg");
+        Double rebounds = doc.getDouble("reboundsAvg");
+        Double assists = doc.getDouble("assistsAvg");
+
+        player.setGamesPlayed(games != null ? games.intValue() : 0);
+        player.setPointsAvg(points != null ? points : 0.0);
+        player.setReboundsAvg(rebounds != null ? rebounds : 0.0);
+        player.setAssistsAvg(assists != null ? assists : 0.0);
+
+        return player;
+    }
+
+    public void fetchPlayers() {
+        isLoading.setValue(true);
+        repository.getPlayers().addOnCompleteListener(task -> {
+            isLoading.setValue(false);
+            if (task.isSuccessful() && task.getResult() != null) {
+                List<Player> players = new ArrayList<>();
+                for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                    players.add(mapDocumentToPlayer(doc));
+                }
+                playersList.setValue(players);
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to fetch players");
+            }
+        });
+    }
+
+    public void updatePlayerStats(String id, int games, double points, double rebounds, double assists) {
+        repository.updatePlayerStats(id, games, points, rebounds, assists).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                fetchPlayers();
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to update stats");
+            }
+        });
+    }
+
+    public void deletePlayer(String documentId) {
+        repository.deletePlayer(documentId).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                fetchPlayers();
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to delete player");
+            }
+        });
+    }
+
+    public void addMatch(Match match) {
+        isLoading.setValue(true);
+        repository.addMatch(match).addOnCompleteListener(task -> {
+            isLoading.setValue(false);
+            if (task.isSuccessful()) {
+                isSuccess.setValue(true);
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to add match");
+            }
+        });
+    }
+
+    public void fetchMatches() {
+        isLoading.setValue(true);
+        repository.getMatches().addOnCompleteListener(task -> {
+            isLoading.setValue(false);
+            if (task.isSuccessful() && task.getResult() != null) {
+                List<Match> matches = new ArrayList<>();
+                for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                    Match match = doc.toObject(Match.class);
+                    if (match != null) {
+                        match.setDocumentId(doc.getId());
+                        matches.add(match);
+                    }
+                }
+                matchesList.setValue(matches);
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to fetch matches");
+            }
+        });
+    }
+
+    public void updateMatchScore(String id, int s1, int s2, String status) {
+        repository.updateMatchScore(id, s1, s2, status).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                fetchMatches();
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to update score");
+            }
+        });
+    }
+
+    public void deleteMatch(String documentId) {
+        repository.deleteMatch(documentId).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                fetchMatches();
+            } else {
+                errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to delete match");
+            }
+        });
+    }
+}

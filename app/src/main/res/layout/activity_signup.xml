@@ -1,42 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".signupActivity"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="20sp">
+    android:background="@color/usiu_grey"
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/titleSignup"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Sign Up Page"
-        android:textSize="30sp"/>
-
-    <EditText
-        android:id="@+id/emailInput"
-        android:hint="Enter Email"
-        android:textSize="25dp"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="20dp"/>
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
 
+        <ImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/usiu_logo"
+            android:contentDescription="USIU Logo"
+            android:layout_marginBottom="16dp" />
 
-    <EditText
-        android:id="@+id/passwordInput"
-        android:hint="Enter Password"
-        android:textSize="25dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        <TextView
+            android:id="@+id/titleSignup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/signup_title"
+            android:textColor="@color/primary"
+            android:textStyle="bold"
+            android:textSize="32sp"
+            android:layout_marginBottom="32dp"/>
 
-    <Button
-        android:id="@+id/signUpButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Click to Sign Up" />
+        <!-- Email Signup Section -->
+        <LinearLayout
+            android:id="@+id/emailSignupContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
 
-</LinearLayout>
+            <EditText
+                android:id="@+id/emailInput"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="16dp"
+                android:hint="@string/hint_enter_email"
+                android:textColorHint="#666666"
+                android:textColor="@color/black"
+                android:padding="12dp"
+                android:background="@drawable/input_bg_light"
+                android:inputType="textEmailAddress"/>
+
+            <EditText
+                android:id="@+id/passwordInput"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="32dp"
+                android:hint="@string/hint_enter_password"
+                android:textColorHint="#666666"
+                android:textColor="@color/black"
+                android:padding="12dp"
+                android:background="@drawable/input_bg_light"
+                android:inputType="textPassword"/>
+
+            <Button
+                android:id="@+id/signUpButton"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="@string/btn_signup"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:stateListAnimator="@animator/button_click"
+                android:backgroundTint="@color/primary" />
+        </LinearLayout>
+
+        <!-- Phone Signup Section -->
+        <LinearLayout
+            android:id="@+id/phoneSignupContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/phoneInput"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="16dp"
+                android:hint="@string/hint_phone"
+                android:textColorHint="#666666"
+                android:textColor="@color/black"
+                android:padding="12dp"
+                android:background="@drawable/input_bg_light"
+                android:inputType="phone"/>
+
+            <Button
+                android:id="@+id/sendOtpButton"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="@string/btn_send_otp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:stateListAnimator="@animator/button_click"
+                android:backgroundTint="@color/primary" />
+
+            <EditText
+                android:id="@+id/otpInput"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:hint="@string/hint_otp"
+                android:textColorHint="#666666"
+                android:textColor="@color/black"
+                android:padding="12dp"
+                android:background="@drawable/input_bg_light"
+                android:inputType="number"
+                android:visibility="gone"/>
+
+            <Button
+                android:id="@+id/verifyOtpButton"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="@string/btn_verify_otp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:stateListAnimator="@animator/button_click"
+                android:backgroundTint="@color/primary"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/signupProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"
+            android:indeterminateTint="@color/primary" />
+
+        <TextView
+            android:id="@+id/toggleSignupMethod"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/toggle_phone_signup"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginTop="32dp" />
+
+        <TextView
+            android:id="@+id/linkToLoginPage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/link_login"
+            android:textColor="@color/dark_text"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp" />
+
+    </LinearLayout>
+</ScrollView>
