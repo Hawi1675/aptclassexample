@@ -1,9 +1,8 @@
 package com.example.linearlayout2.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -15,19 +14,20 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.example.linearlayout2.R;
 import com.example.linearlayout2.databinding.ActivityViewResultsBinding;
 import com.example.linearlayout2.databinding.DialogUpdateScoreBinding;
 import com.example.linearlayout2.model.Match;
 import com.example.linearlayout2.viewmodel.AuthViewModel;
-import com.example.linearlayout2.viewmodel.BasketballViewModel;
+import com.example.linearlayout2.viewmodel.SportViewModel;
 
 public class ViewResultsActivity extends AppCompatActivity {
 
     private ActivityViewResultsBinding binding;
-    private BasketballViewModel viewModel;
+    private SportViewModel viewModel;
     private AuthViewModel authViewModel;
     private MatchAdapter adapter;
+    private String sportName;
+    private String gender;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,13 +36,21 @@ public class ViewResultsActivity extends AppCompatActivity {
         binding = ActivityViewResultsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
+        gender = getIntent().getStringExtra("EXTRA_GENDER");
+        if (sportName == null) sportName = "Basketball";
+        if (gender == null) gender = "Male";
+
+        binding.toolbar.setTitle(gender + " " + sportName + " Results");
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        viewModel = new ViewModelProvider(this).get(BasketballViewModel.class);
+        SportViewModel.Factory factory = new SportViewModel.Factory(sportName, gender);
+        viewModel = new ViewModelProvider(this, factory).get(SportViewModel.class);
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         
         setupRecyclerView();
@@ -112,8 +120,13 @@ public class ViewResultsActivity extends AppCompatActivity {
     private void setupListeners() {
         binding.toolbar.setNavigationOnClickListener(v -> NavigationUtils.finishWithAnimation(this));
         binding.swipeRefreshLayout.setOnRefreshListener(() -> viewModel.fetchMatches());
-        binding.fabAddMatch.setOnClickListener(v -> 
-                NavigationUtils.startActivityWithAnimation(this, AddMatchActivity.class));
+        binding.fabAddMatch.setOnClickListener(v -> {
+            Intent intent = new Intent(this, AddMatchActivity.class);
+            intent.putExtra("EXTRA_SPORT_NAME", sportName);
+            intent.putExtra("EXTRA_GENDER", gender);
+            startActivity(intent);
+            overridePendingTransition(com.example.linearlayout2.R.anim.slide_in_right, com.example.linearlayout2.R.anim.slide_out_left);
+        });
     }
 
     private void showUpdateScoreDialog(Match match) {

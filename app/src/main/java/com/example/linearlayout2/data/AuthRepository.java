@@ -62,6 +62,10 @@ public class AuthRepository {
         return firebaseAuth.getCurrentUser() != null ? firebaseAuth.getCurrentUser().getUid() : null;
     }
 
+    public String getCurrentUserEmail() {
+        return firebaseAuth.getCurrentUser() != null ? firebaseAuth.getCurrentUser().getEmail() : null;
+    }
+
     public void signOut() {
         firebaseAuth.signOut();
     }

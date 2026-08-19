@@ -14,12 +14,12 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.linearlayout2.databinding.ActivityApplyToBasketballTeamBinding;
 import com.example.linearlayout2.model.Player;
-import com.example.linearlayout2.viewmodel.BasketballViewModel;
+import com.example.linearlayout2.viewmodel.SportViewModel;
 
 public class applyToBasketballTeam extends AppCompatActivity {
 
     private ActivityApplyToBasketballTeamBinding binding;
-    private BasketballViewModel viewModel;
+    private SportViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +27,13 @@ public class applyToBasketballTeam extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityApplyToBasketballTeamBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        String sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
+        String genderExtra = getIntent().getStringExtra("EXTRA_GENDER");
+        if (sportName == null) sportName = "Basketball";
+        if (genderExtra == null) genderExtra = "Male";
+
+        binding.toolbar.setTitle(genderExtra + " " + sportName + " Registration");
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -36,10 +43,18 @@ public class applyToBasketballTeam extends AppCompatActivity {
 
         binding.toolbar.setNavigationOnClickListener(v -> NavigationUtils.finishWithAnimation(this));
 
-        viewModel = new ViewModelProvider(this).get(BasketballViewModel.class);
+        SportViewModel.Factory factory = new SportViewModel.Factory(sportName, genderExtra);
+        viewModel = new ViewModelProvider(this, factory).get(SportViewModel.class);
 
         setupObservers();
         setupListeners();
+
+        // Pre-select gender if available
+        if ("Male".equalsIgnoreCase(genderExtra)) {
+            binding.radioMale.setChecked(true);
+        } else if ("Female".equalsIgnoreCase(genderExtra)) {
+            binding.radioFemale.setChecked(true);
+        }
     }
 
     private void setupObservers() {

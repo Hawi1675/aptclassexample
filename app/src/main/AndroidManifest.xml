@@ -27,14 +27,6 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.basketballDashboard"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.applyToBasketballTeam"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".ui.ViewPlayersActivity"
             android:exported="false" />
         <activity
@@ -58,6 +50,18 @@
         <activity
             android:name=".ui.AchievementsActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.GenericSportDashboardActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.GenderSelectionActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.PlayerRegistrationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

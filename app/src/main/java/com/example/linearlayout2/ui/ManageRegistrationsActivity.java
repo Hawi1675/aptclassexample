@@ -14,12 +14,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.linearlayout2.databinding.ActivityManageRegistrationsBinding;
 import com.example.linearlayout2.model.Player;
-import com.example.linearlayout2.viewmodel.BasketballViewModel;
+import com.example.linearlayout2.viewmodel.SportViewModel;
 
 public class ManageRegistrationsActivity extends AppCompatActivity {
 
     private ActivityManageRegistrationsBinding binding;
-    private BasketballViewModel viewModel;
+    private SportViewModel viewModel;
     private RegistrationAdapter adapter;
 
     @Override
@@ -29,13 +29,22 @@ public class ManageRegistrationsActivity extends AppCompatActivity {
         binding = ActivityManageRegistrationsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        String sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
+        String gender = getIntent().getStringExtra("EXTRA_GENDER");
+        if (sportName == null) sportName = "Basketball";
+        if (gender == null) gender = "Male";
+
+        binding.toolbar.setTitle(gender + " " + sportName + " Registrations");
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        viewModel = new ViewModelProvider(this).get(BasketballViewModel.class);
+        SportViewModel.Factory factory = new SportViewModel.Factory(sportName, gender);
+        viewModel = new ViewModelProvider(this, factory).get(SportViewModel.class);
+
         setupRecyclerView();
         setupSwipeToRefresh();
         setupObservers();

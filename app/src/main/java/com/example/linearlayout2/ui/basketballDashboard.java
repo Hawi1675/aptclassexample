@@ -18,6 +18,8 @@ public class basketballDashboard extends AppCompatActivity {
 
     private ActivityBasketballDashboardBinding binding;
     private AuthViewModel authViewModel;
+    private String gender;
+    private final String sportName = "Basketball";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +27,10 @@ public class basketballDashboard extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityBasketballDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        gender = getIntent().getStringExtra("EXTRA_GENDER");
+        if (gender == null) gender = "";
+        binding.toolbar.setTitle(gender + " Basketball Dashboard");
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         setupRoleBasedUI();
@@ -37,29 +43,20 @@ public class basketballDashboard extends AppCompatActivity {
 
         binding.toolbar.setNavigationOnClickListener(v -> NavigationUtils.finishWithAnimation(this));
 
-        binding.cardApply.setOnClickListener(v -> {
-            NavigationUtils.startActivityWithAnimation(this, applyToBasketballTeam.class);
-        });
+        binding.cardApply.setOnClickListener(v -> startAction(applyToBasketballTeam.class));
+        binding.cardPlayers.setOnClickListener(v -> startAction(ViewPlayersActivity.class));
+        binding.cardResults.setOnClickListener(v -> startAction(ViewResultsActivity.class));
+        binding.cardStandings.setOnClickListener(v -> startAction(StandingsActivity.class));
+        binding.cardAchievements.setOnClickListener(v -> startAction(AchievementsActivity.class));
+        binding.cardManageRegistrations.setOnClickListener(v -> startAction(ManageRegistrationsActivity.class));
+    }
 
-        binding.cardPlayers.setOnClickListener(v -> {
-            NavigationUtils.startActivityWithAnimation(this, ViewPlayersActivity.class);
-        });
-
-        binding.cardResults.setOnClickListener(v -> {
-            NavigationUtils.startActivityWithAnimation(this, ViewResultsActivity.class);
-        });
-
-        binding.cardStandings.setOnClickListener(v -> {
-            NavigationUtils.startActivityWithAnimation(this, StandingsActivity.class);
-        });
-
-        binding.cardAchievements.setOnClickListener(v -> {
-            NavigationUtils.startActivityWithAnimation(this, AchievementsActivity.class);
-        });
-
-        binding.cardManageRegistrations.setOnClickListener(v -> {
-            NavigationUtils.startActivityWithAnimation(this, ManageRegistrationsActivity.class);
-        });
+    private void startAction(Class<?> destination) {
+        Intent intent = new Intent(this, destination);
+        intent.putExtra("EXTRA_SPORT_NAME", sportName);
+        intent.putExtra("EXTRA_GENDER", gender);
+        startActivity(intent);
+        overridePendingTransition(com.example.linearlayout2.R.anim.slide_in_right, com.example.linearlayout2.R.anim.slide_out_left);
     }
 
     private void setupRoleBasedUI() {

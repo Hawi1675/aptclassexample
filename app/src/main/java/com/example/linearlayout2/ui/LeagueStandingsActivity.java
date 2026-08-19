@@ -17,6 +17,13 @@ public class LeagueStandingsActivity extends AppCompatActivity {
         ActivityLeagueStandingsBinding binding = ActivityLeagueStandingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        String sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
+        String gender = getIntent().getStringExtra("EXTRA_GENDER");
+        if (sportName == null) sportName = "Basketball";
+        if (gender == null) gender = "Male";
+
+        binding.toolbar.setTitle(gender + " " + sportName + " League Standings");
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);

@@ -1,5 +1,6 @@
 package com.example.linearlayout2.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -18,6 +19,7 @@ public class GenericSportDashboardActivity extends AppCompatActivity {
     private ActivityGenericSportDashboardBinding binding;
     private AuthViewModel authViewModel;
     private String sportName;
+    private String gender;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +31,10 @@ public class GenericSportDashboardActivity extends AppCompatActivity {
         sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
         if (sportName == null) sportName = "Sport";
 
-        binding.toolbar.setTitle(sportName + " Dashboard");
+        gender = getIntent().getStringExtra("EXTRA_GENDER");
+        if (gender == null) gender = "";
+        
+        binding.toolbar.setTitle(gender + " " + sportName + " Dashboard");
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         setupRoleBasedUI();
 
@@ -41,36 +46,25 @@ public class GenericSportDashboardActivity extends AppCompatActivity {
 
         binding.toolbar.setNavigationOnClickListener(v -> NavigationUtils.finishWithAnimation(this));
 
-        // For now, these will just show a Toast or stay as placeholders
-        // To fully implement, we'd pass sportName to each of these Activities
-        binding.cardApply.setOnClickListener(v -> {
-            // Implementation for other sports can be added here
-        });
+        binding.cardApply.setOnClickListener(v -> startAction(PlayerRegistrationActivity.class));
+        binding.cardPlayers.setOnClickListener(v -> startAction(ViewPlayersActivity.class));
+        binding.cardResults.setOnClickListener(v -> startAction(ViewResultsActivity.class));
+        binding.cardStandings.setOnClickListener(v -> startAction(StandingsActivity.class));
+        binding.cardAchievements.setOnClickListener(v -> startAction(AchievementsActivity.class));
+        binding.cardManageRegistrations.setOnClickListener(v -> startAction(ManageRegistrationsActivity.class));
+    }
 
-        binding.cardPlayers.setOnClickListener(v -> {
-            // Implementation for other sports can be added here
-        });
-
-        binding.cardResults.setOnClickListener(v -> {
-            // Implementation for other sports can be added here
-        });
-
-        binding.cardStandings.setOnClickListener(v -> {
-            // Implementation for other sports can be added here
-        });
-
-        binding.cardAchievements.setOnClickListener(v -> {
-            // Implementation for other sports can be added here
-        });
-
-        binding.cardManageRegistrations.setOnClickListener(v -> {
-            // Implementation for other sports can be added here
-        });
+    private void startAction(Class<?> destination) {
+        Intent intent = new Intent(this, destination);
+        intent.putExtra("EXTRA_SPORT_NAME", sportName);
+        intent.putExtra("EXTRA_GENDER", gender);
+        startActivity(intent);
+        overridePendingTransition(com.example.linearlayout2.R.anim.slide_in_right, com.example.linearlayout2.R.anim.slide_out_left);
     }
 
     private void setupRoleBasedUI() {
         authViewModel.getUserRole().observe(this, role -> {
-            if ("Admin".equals(role)) {
+            if (role != null && role.equalsIgnoreCase("Admin")) {
                 binding.cardManageRegistrations.setVisibility(View.VISIBLE);
             } else {
                 binding.cardManageRegistrations.setVisibility(View.GONE);

@@ -14,15 +14,21 @@ import java.util.Map;
 public class SportRepository {
     private final FirebaseFirestore firestore;
     private final String sportName;
+    private final String gender;
 
-    public SportRepository(String sportName) {
+    public SportRepository(String sportName, String gender) {
         this.firestore = FirebaseFirestore.getInstance();
         this.sportName = sportName;
+        this.gender = gender;
     }
 
-    private String getPlayersCollection() { return sportName + "Players"; }
-    private String getRegistrationsCollection() { return sportName + "Registrations"; }
-    private String getMatchesCollection() { return sportName + "Matches"; }
+    private String getBaseCollectionPath() {
+        return sportName + "_" + gender;
+    }
+
+    private String getPlayersCollection() { return getBaseCollectionPath() + "_Players"; }
+    private String getRegistrationsCollection() { return getBaseCollectionPath() + "_Registrations"; }
+    private String getMatchesCollection() { return getBaseCollectionPath() + "_Matches"; }
 
     public Task<DocumentReference> addPlayer(Player player) {
         Map<String, Object> playerData = new HashMap<>();

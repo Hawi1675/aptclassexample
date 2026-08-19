@@ -28,8 +28,18 @@ public class userDashboard extends AppCompatActivity {
             return insets;
         });
 
-        binding.cardBasketball.setOnClickListener(v -> {
-            NavigationUtils.startActivityWithAnimation(this, basketballDashboard.class);
-        });
+        binding.cardBasketball.setOnClickListener(v -> startGenderSelection("Basketball"));
+        binding.cardHockey.setOnClickListener(v -> startGenderSelection("Hockey"));
+        binding.cardFootball.setOnClickListener(v -> startGenderSelection("Football"));
+        binding.cardRugby.setOnClickListener(v -> startGenderSelection("Rugby"));
+        binding.cardSwimming.setOnClickListener(v -> startGenderSelection("Swimming"));
+        binding.cardMartialArts.setOnClickListener(v -> startGenderSelection("Martial Arts"));
+    }
+
+    private void startGenderSelection(String sportName) {
+        Intent intent = new Intent(this, GenderSelectionActivity.class);
+        intent.putExtra("EXTRA_SPORT_NAME", sportName);
+        startActivity(intent);
+        overridePendingTransition(com.example.linearlayout2.R.anim.slide_in_right, com.example.linearlayout2.R.anim.slide_out_left);
     }
 }

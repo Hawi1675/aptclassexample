@@ -40,13 +40,7 @@ public class GenderSelectionActivity extends AppCompatActivity {
     }
 
     private void navigateToDashboard(String gender) {
-        Intent intent;
-        if ("Basketball".equals(sportName)) {
-            intent = new Intent(this, basketballDashboard.class);
-        } else {
-            intent = new Intent(this, GenericSportDashboardActivity.class);
-        }
-        
+        Intent intent = new Intent(this, GenericSportDashboardActivity.class);
         intent.putExtra("EXTRA_SPORT_NAME", sportName);
         intent.putExtra("EXTRA_GENDER", gender);
         startActivity(intent);

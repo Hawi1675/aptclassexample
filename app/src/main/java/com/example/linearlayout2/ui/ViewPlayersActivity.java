@@ -12,18 +12,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.linearlayout2.databinding.ActivityViewPlayersBinding;
 import com.example.linearlayout2.databinding.DialogUpdateStatsBinding;
 import com.example.linearlayout2.model.Player;
 import com.example.linearlayout2.viewmodel.AuthViewModel;
-import com.example.linearlayout2.viewmodel.BasketballViewModel;
+import com.example.linearlayout2.viewmodel.SportViewModel;
 
 public class ViewPlayersActivity extends AppCompatActivity {
 
     private ActivityViewPlayersBinding binding;
-    private BasketballViewModel viewModel;
+    private SportViewModel viewModel;
     private AuthViewModel authViewModel;
     private PlayerAdapter adapter;
 
@@ -34,14 +33,23 @@ public class ViewPlayersActivity extends AppCompatActivity {
         binding = ActivityViewPlayersBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        String sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
+        String gender = getIntent().getStringExtra("EXTRA_GENDER");
+        if (sportName == null) sportName = "Basketball";
+        if (gender == null) gender = "Male";
+
+        binding.toolbar.setTitle(gender + " " + sportName + " Players");
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        viewModel = new ViewModelProvider(this).get(BasketballViewModel.class);
+        SportViewModel.Factory factory = new SportViewModel.Factory(sportName, gender);
+        viewModel = new ViewModelProvider(this, factory).get(SportViewModel.class);
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        
         setupRecyclerView();
         setupSwipeToRefresh();
         setupObservers();

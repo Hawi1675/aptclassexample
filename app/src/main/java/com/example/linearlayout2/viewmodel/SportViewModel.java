@@ -23,8 +23,8 @@ public class SportViewModel extends ViewModel {
     private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
     private final MutableLiveData<List<Player>> registrationsList = new MutableLiveData<>();
 
-    public SportViewModel(String sportName) {
-        this.repository = new SportRepository(sportName);
+    public SportViewModel(String sportName, String gender) {
+        this.repository = new SportRepository(sportName, gender);
     }
 
     public LiveData<Boolean> getIsSuccess() { return isSuccess; }
@@ -216,9 +216,11 @@ public class SportViewModel extends ViewModel {
 
     public static class Factory implements ViewModelProvider.Factory {
         private final String sportName;
+        private final String gender;
 
-        public Factory(String sportName) {
+        public Factory(String sportName, String gender) {
             this.sportName = sportName;
+            this.gender = gender;
         }
 
         @NonNull
@@ -226,7 +228,7 @@ public class SportViewModel extends ViewModel {
         @SuppressWarnings("unchecked")
         public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
             if (modelClass.isAssignableFrom(SportViewModel.class)) {
-                return (T) new SportViewModel(sportName);
+                return (T) new SportViewModel(sportName, gender);
             }
             throw new IllegalArgumentException("Unknown ViewModel class");
         }

@@ -108,6 +108,12 @@ public class AuthViewModel extends ViewModel {
     }
 
     public void fetchUserRole() {
+        String email = repository.getCurrentUserEmail();
+        if ("wenwahawi@gmail.com".equalsIgnoreCase(email)) {
+            userRole.setValue("Admin");
+            return;
+        }
+
         String uid = repository.getCurrentUid();
         if (uid != null) {
             repository.getUserRole(uid).addOnCompleteListener(task -> {

@@ -13,7 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.linearlayout2.databinding.ActivityAddMatchBinding;
 import com.example.linearlayout2.model.Match;
-import com.example.linearlayout2.viewmodel.BasketballViewModel;
+import com.example.linearlayout2.viewmodel.SportViewModel;
 import com.google.firebase.Timestamp;
 
 import java.util.Date;
@@ -21,7 +21,7 @@ import java.util.Date;
 public class AddMatchActivity extends AppCompatActivity {
 
     private ActivityAddMatchBinding binding;
-    private BasketballViewModel viewModel;
+    private SportViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,13 +30,19 @@ public class AddMatchActivity extends AppCompatActivity {
         binding = ActivityAddMatchBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        String sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
+        String gender = getIntent().getStringExtra("EXTRA_GENDER");
+        if (sportName == null) sportName = "Basketball";
+        if (gender == null) gender = "Male";
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        viewModel = new ViewModelProvider(this).get(BasketballViewModel.class);
+        SportViewModel.Factory factory = new SportViewModel.Factory(sportName, gender);
+        viewModel = new ViewModelProvider(this, factory).get(SportViewModel.class);
 
         setupObservers();
         setupListeners();
