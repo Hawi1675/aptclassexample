@@ -60,7 +60,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="QUICK ACCESS"
-                    android:textColor="#17213D"
+                    android:textColor="@color/dark_text"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -75,7 +75,7 @@
                         android:layout_width="0dp"
                         android:layout_height="44dp"
                         android:layout_weight="1"
-                        android:backgroundTint="@color/white"
+                        android:backgroundTint="@color/card_surface"
                         android:text="Sports DB"
                         android:drawableTop="@drawable/ic_quick_trophy"
                         android:textAllCaps="false"
@@ -88,7 +88,7 @@
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:backgroundTint="@color/white"
+                        android:backgroundTint="@color/card_surface"
                         android:text="Select a Sport"
                         android:drawableTop="@drawable/ic_quick_calendar"
                         android:textAllCaps="false"
@@ -106,7 +106,7 @@
                         android:layout_width="0dp"
                         android:layout_height="44dp"
                         android:layout_weight="1"
-                        android:backgroundTint="@color/white"
+                        android:backgroundTint="@color/card_surface"
                         android:text="Standings"
                         android:drawableTop="@drawable/ic_quick_list"
                         android:textAllCaps="false"
@@ -119,7 +119,7 @@
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:backgroundTint="@color/white"
+                        android:backgroundTint="@color/card_surface"
                         android:text="Training"
                         android:textAllCaps="false"
                         android:textColor="#17213D"
@@ -178,6 +178,13 @@
                             android:textSize="10sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/featuredGamesContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -298,7 +305,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/card_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -323,7 +330,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
                         android:text="Basketball"
-                        android:textColor="#17213D"
+                        android:textColor="@color/dark_text"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -341,7 +348,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/card_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -366,7 +373,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
                         android:text="Hockey"
-                        android:textColor="#17213D"
+                        android:textColor="@color/dark_text"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -384,7 +391,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/card_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -409,7 +416,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
                         android:text="Football"
-                        android:textColor="#17213D"
+                        android:textColor="@color/dark_text"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -427,7 +434,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/card_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -452,7 +459,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
                         android:text="Rugby"
-                        android:textColor="#17213D"
+                        android:textColor="@color/dark_text"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -470,7 +477,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/card_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -495,7 +502,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
                         android:text="Swimming"
-                        android:textColor="#17213D"
+                        android:textColor="@color/dark_text"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -514,7 +521,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/card_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -555,7 +562,7 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
         android:layout_height="64dp"
-        android:background="@color/white"
+        android:background="@color/card_surface"
         android:elevation="8dp"
         android:gravity="center"
         android:orientation="horizontal"

@@ -20,9 +20,9 @@
             android:visibility="visible"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/transparent"
+            android:background="@color/black"
             app:title="@string/title_view_results"
-            app:titleTextColor="#17213D"
+            app:titleTextColor="@color/white"
             app:navigationIcon="@android:drawable/ic_menu_revert"
             app:navigationIconTint="@color/white" />
 

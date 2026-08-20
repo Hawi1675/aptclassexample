@@ -17,10 +17,10 @@
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
-            android:visibility="gone"
+            android:visibility="visible"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/transparent"
+            android:background="@color/usiu_blue"
             app:navigationIcon="?attr/homeAsUpIndicator"
             app:navigationIconTint="@color/white"
             app:title="BB Player Registration"
@@ -36,15 +36,15 @@
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:layout_gravity="center"
-            android:src="@drawable/ic_launcher_foreground"
+            android:src="@drawable/usiu_logo"
             android:contentDescription="Registration Icon" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/registration_title"
-            android:textColor="@color/primary"
-            android:textSize="32sp"
+            android:textColor="@color/dark_text"
+            android:textSize="28sp"
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:textStyle="bold"/>
@@ -52,8 +52,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Full Name"
-            android:textColor="@color/primary"
+            android:text="FULL NAME"
+            android:textColor="@color/dark_text"
             android:textStyle="bold"
             android:layout_marginTop="32dp" />
 
@@ -62,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:hint="@string/hint_full_names"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             android:textColorHint="#999999"
             android:padding="12dp"
             android:layout_marginTop="8dp"
@@ -73,8 +73,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Playing Position"
-            android:textColor="@color/primary"
+            android:text="PLAYING POSITION"
+            android:textColor="@color/dark_text"
             android:textStyle="bold"
             android:layout_marginTop="16dp" />
         
@@ -83,7 +83,7 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:hint="@string/hint_playing_position"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             android:textColorHint="#999999"
             android:padding="12dp"
             android:layout_marginTop="8dp"
@@ -93,8 +93,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Gender"
-            android:textColor="@color/primary"
+            android:text="GENDER"
+            android:textColor="@color/dark_text"
             android:textStyle="bold"
             android:layout_marginTop="16dp" />
         
@@ -111,7 +111,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/gender_male"
                 android:buttonTint="@color/primary"
-                android:textColor="@color/black" />
+                android:textColor="@color/white" />
 
             <RadioButton
                 android:id="@+id/radioFemale"
@@ -119,7 +119,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/gender_female"
                 android:buttonTint="@color/primary"
-                android:textColor="@color/black"
+                android:textColor="@color/white"
                 android:layout_marginStart="24dp" />
 
         </RadioGroup>

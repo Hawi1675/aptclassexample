@@ -15,10 +15,10 @@
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
-            android:visibility="gone"
+            android:visibility="visible"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/transparent"
+            android:background="@color/usiu_blue"
             app:layout_constraintTop_toTopOf="parent"
             app:navigationIcon="?attr/homeAsUpIndicator"
             app:navigationIconTint="@color/white"
@@ -42,8 +42,8 @@
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="8dp"
-                app:cardBackgroundColor="@color/surfaceVariant">
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/card_surface">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -55,7 +55,7 @@
                     <ImageView
                         android:layout_width="70dp"
                         android:layout_height="70dp"
-                        android:src="@drawable/ic_launcher_foreground"
+                        android:src="@drawable/ic_quick_list"
                         android:contentDescription="League" />
 
                     <TextView
@@ -63,8 +63,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
                         android:text="League Standings"
-                        android:textColor="@color/white"
-                        android:textSize="26sp"
+                        android:textColor="@color/dark_text"
+                        android:textSize="20sp"
                         android:textStyle="bold"/>
 
                 </LinearLayout>
@@ -80,8 +80,8 @@
                 android:focusable="true"
                 android:stateListAnimator="@animator/button_click"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="8dp"
-                app:cardBackgroundColor="@color/surfaceVariant">
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/card_surface">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -93,7 +93,7 @@
                     <ImageView
                         android:layout_width="70dp"
                         android:layout_height="70dp"
-                        android:src="@drawable/ic_launcher_foreground"
+                        android:src="@drawable/ic_quick_trophy"
                         android:contentDescription="University" />
 
                     <TextView
@@ -101,8 +101,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
                         android:text="University Standings"
-                        android:textColor="@color/white"
-                        android:textSize="26sp"
+                        android:textColor="@color/dark_text"
+                        android:textSize="20sp"
                         android:textStyle="bold"/>
 
                 </LinearLayout>

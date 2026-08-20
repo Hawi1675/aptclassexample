@@ -16,11 +16,11 @@
         <!-- Status bar color. -->
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
 
         <!-- Window background -->
-        <item name="android:windowBackground">@color/usiu_grey</item>
+        <item name="android:windowBackground">@color/surface</item>
         <item name="android:fontFamily">sans</item>
         <item name="android:colorAccent">@color/usiu_yellow</item>
     </style>
@@ -41,5 +41,5 @@
         <item name="android:paddingTop">7dp</item>
         <item name="android:paddingBottom">5dp</item>
     </style>
-    <style name="ProfileStat"><item name="android:layout_width">0dp</item><item name="android:layout_height">64dp</item><item name="android:layout_weight">1</item><item name="android:gravity">center</item><item name="android:background">@color/white</item><item name="android:textColor">@color/primary</item><item name="android:textSize">11sp</item><item name="android:textStyle">bold</item><item name="android:layout_marginEnd">5dp</item></style>
+    <style name="ProfileStat"><item name="android:layout_width">0dp</item><item name="android:layout_height">64dp</item><item name="android:layout_weight">1</item><item name="android:gravity">center</item><item name="android:background">@color/card_surface</item><item name="android:textColor">@color/usiu_yellow</item><item name="android:textSize">11sp</item><item name="android:textStyle">bold</item><item name="android:layout_marginEnd">5dp</item></style>
 </resources>

@@ -94,7 +94,7 @@
                 android:text="Trial"
                 android:textAllCaps="false"
                 android:textColor="#2563EB"
-                android:backgroundTint="#FFFFFF" />
+                android:backgroundTint="@color/card_surface" />
 
             <Button
                 android:id="@+id/btnReject"
