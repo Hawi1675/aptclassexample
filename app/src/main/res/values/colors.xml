@@ -4,10 +4,10 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- USIU-Africa inspired palette -->
-    <color name="primary">#FF2B3990</color>
+    <color name="primary">#FF0B3C95</color>
     <color name="onPrimary">#FFFFFF</color>
-    <color name="primaryContainer">#FFE9EBFF</color>
-    <color name="onPrimaryContainer">#FF17205D</color>
+    <color name="primaryContainer">#FFE8F0FF</color>
+    <color name="onPrimaryContainer">#FF0F172A</color>
 
     <color name="secondary">#FFFFFF</color>
     <color name="onSecondary">#000000</color>
@@ -22,15 +22,17 @@
     <color name="error">#CF6679</color>
     <color name="onError">#000000</color>
 
-    <color name="usiu_grey">#FFF4F6FA</color>
-    <color name="dark_text">#FF17213D</color>
+    <color name="usiu_grey">#FFF8FAFC</color>
+    <color name="dark_text">#FF0F172A</color>
     <color name="field_surface">#FFF0F2FA</color>
-    <color name="muted_text">#FF6B7280</color>
+    <color name="muted_text">#FF64748B</color>
     <color name="warm_text">#FFFEFEEA</color>
 
-    <color name="usiu_yellow">#FFCDCB05</color>
-    <color name="usiu_blue">#FF2B3990</color>
+    <color name="usiu_yellow">#FFFFD200</color>
+    <color name="usiu_blue">#FF0B3C95</color>
     <color name="surface_elevated">#FFFFFFFF</color>
+    <color name="design_border">#FFE2E8F0</color>
+    <color name="design_navy">#FF07276B</color>
 
     <color name="gray_700">#FF6B7280</color>
     <color name="gray_800">#FF1C2541</color>
