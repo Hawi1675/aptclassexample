@@ -7,8 +7,8 @@
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp"
     app:cardCornerRadius="16dp"
-    app:cardElevation="4dp"
-    app:cardBackgroundColor="@color/surfaceVariant"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/white"
     app:strokeWidth="1dp"
     app:strokeColor="@color/primary">
 
@@ -30,7 +30,7 @@
                 tools:text="Fixture"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="@color/white"
+                android:textColor="#17213D"
                 android:layout_centerHorizontal="true"
                 android:background="@drawable/input_bg"
                 android:backgroundTint="@color/primary"
@@ -47,6 +47,15 @@
                 android:src="@android:drawable/ic_menu_delete"
                 app:tint="@color/primary"
                 android:contentDescription="Delete Match" />
+            <ImageButton
+                android:id="@+id/btnEditMatch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_toStartOf="@id/btnDeleteMatch"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_edit"
+                app:tint="@color/primary"
+                android:contentDescription="Edit Match" />
 
         </RelativeLayout>
 
@@ -72,7 +81,7 @@
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:gravity="center"
-                    android:textColor="@color/black" />
+                    android:textColor="#17213D" />
 
                 <TextView
                     android:id="@+id/team1Score"
@@ -109,7 +118,7 @@
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:gravity="center"
-                    android:textColor="@color/black" />
+                    android:textColor="#17213D" />
 
                 <TextView
                     android:id="@+id/team2Score"

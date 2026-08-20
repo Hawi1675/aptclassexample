@@ -43,7 +43,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardApply"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="40dp"
             android:clickable="true"
             android:focusable="true"
@@ -63,9 +63,9 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/tigers_logo"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Apply" />
 
                 <TextView
@@ -74,7 +74,7 @@
                     android:layout_marginStart="24dp"
                     android:text="Apply to Team"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -86,7 +86,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardPlayers"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
@@ -106,9 +106,9 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/tigers_logo"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="View Players" />
 
                 <TextView
@@ -117,7 +117,7 @@
                     android:layout_marginStart="24dp"
                     android:text="View Players"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -129,7 +129,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardResults"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
@@ -149,9 +149,9 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/tigers_logo"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="View Results" />
 
                 <TextView
@@ -160,7 +160,7 @@
                     android:layout_marginStart="24dp"
                     android:text="View Results"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -172,7 +172,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardStandings"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
@@ -192,9 +192,9 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/tigers_logo"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Standings" />
 
                 <TextView
@@ -203,7 +203,7 @@
                     android:layout_marginStart="24dp"
                     android:text="Standings"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -215,7 +215,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardAchievements"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
@@ -235,9 +235,9 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/tigers_logo"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Achievements" />
 
                 <TextView
@@ -246,7 +246,7 @@
                     android:layout_marginStart="24dp"
                     android:text="Achievements"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -258,7 +258,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardManageRegistrations"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
@@ -279,9 +279,9 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/tigers_logo"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Manage Registrations" />
 
                 <TextView
@@ -290,7 +290,7 @@
                     android:layout_marginStart="24dp"
                     android:text="Manage Registrations"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>

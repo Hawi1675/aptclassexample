@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name"></string>
+    <string name="app_name">linearlayout2</string>
     <string name="aboutBB">Basketball is a fast-paced team sport where two opposing squads of five players compete on a rectangular court. The primary objective is to score points by shooting the ball through an elevated hoop while adhering to strict dribbling and passing rules</string>
 
     <string name="login_title">Login</string>
@@ -7,7 +7,7 @@
     <string name="hint_password">Password</string>
     <string name="btn_login">Sign In</string>
     <string name="forgot_password">Forgot Password</string>
-    <string name="link_signup">Dont have an account? Click here to sign up</string>
+    <string name="link_signup">Don\'t have an account? Click here to sign up</string>
 
     <string name="signup_title">Sign Up Page</string>
     <string name="hint_enter_email">Enter Email</string>
@@ -55,4 +55,10 @@
         <item>State Angels</item>
         <item>Metro Hawks</item>
     </string-array>
+    <string-array name="competitions">
+        <item>Men\'s Basketball - Division I</item>
+        <item>Women\'s Basketball - Division I</item>
+        <item>League Competition</item>
+    </string-array>
+    <string-array name="standing_types"><item>League Standings</item><item>University Standings</item></string-array>
 </resources>

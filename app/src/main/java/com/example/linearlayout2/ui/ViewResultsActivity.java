@@ -73,6 +73,7 @@ public class ViewResultsActivity extends AppCompatActivity {
             public void onDeleteClick(Match match) {
                 showDeleteConfirmationDialog(match);
             }
+            @Override public void onEditClick(Match match) { showEditMatchDialog(match); }
         });
         binding.matchesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         binding.matchesRecyclerView.setAdapter(adapter);
@@ -152,5 +153,21 @@ public class ViewResultsActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    private void showEditMatchDialog(Match match) {
+        android.widget.LinearLayout form = new android.widget.LinearLayout(this);
+        form.setOrientation(android.widget.LinearLayout.VERTICAL); form.setPadding(24, 0, 24, 0);
+        android.widget.EditText team1 = field(form, "Team 1", match.getTeam1());
+        android.widget.EditText team2 = field(form, "Team 2", match.getTeam2());
+        android.widget.EditText venue = field(form, "Venue", match.getVenue());
+        android.widget.EditText date = field(form, "Date", match.getDateText());
+        android.widget.EditText time = field(form, "Time", match.getTimeText());
+        new AlertDialog.Builder(this).setTitle("Edit Match").setView(form).setNegativeButton("Cancel", null)
+                .setPositiveButton("Save", (d, w) -> viewModel.updateMatchDetails(match.getDocumentId(), team1.getText().toString().trim(), team2.getText().toString().trim(), venue.getText().toString().trim(), date.getText().toString().trim(), time.getText().toString().trim())).show();
+    }
+
+    private android.widget.EditText field(android.widget.LinearLayout parent, String hint, String value) {
+        android.widget.EditText input = new android.widget.EditText(this); input.setHint(hint); input.setText(value == null ? "" : value); parent.addView(input); return input;
     }
 }

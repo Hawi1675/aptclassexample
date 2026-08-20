@@ -7,8 +7,8 @@
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp"
     app:cardCornerRadius="16dp"
-    app:cardElevation="4dp"
-    app:cardBackgroundColor="@color/white"
+    app:cardElevation="8dp"
+    app:cardBackgroundColor="@color/surfaceVariant"
     app:strokeWidth="1dp"
     app:strokeColor="#E5E7EB">
 
@@ -25,7 +25,7 @@
             tools:text="John Doe"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#17213D" />
+            android:textColor="@color/white" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -43,7 +43,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="Forward"
-                android:textColor="#17213D" />
+                android:textColor="@color/white" />
         </LinearLayout>
 
         <LinearLayout
@@ -62,7 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="Male"
-                android:textColor="#17213D" />
+                android:textColor="@color/white" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -76,7 +76,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="SIT"
-                android:textColor="#17213D" />
+                android:textColor="@color/white" />
         </LinearLayout>
 
         <LinearLayout

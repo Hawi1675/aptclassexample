@@ -21,6 +21,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
     public interface OnMatchClickListener {
         void onUpdateScoreClick(Match match);
         void onDeleteClick(Match match);
+        void onEditClick(Match match);
     }
 
     public void setMatches(List<Match> matches) {
@@ -59,6 +60,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
                 listener.onDeleteClick(match);
             }
         });
+        holder.binding.btnEditMatch.setOnClickListener(v -> { if (listener != null) listener.onEditClick(match); });
     }
 
     @Override
@@ -84,6 +86,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
             boolean isAdmin = "Admin".equals(role);
             binding.btnUpdateScore.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
             binding.btnDeleteMatch.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
+            binding.btnEditMatch.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
         }
     }
 }

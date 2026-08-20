@@ -8,7 +8,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Games Played"
+        android:id="@+id/labelGamesPlayed" android:text="Games Played"
         android:textStyle="bold" />
 
     <EditText
@@ -23,7 +23,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Points Average"
+        android:id="@+id/labelPointsAvg" android:text="Points Average"
         android:textStyle="bold" />
 
     <EditText
@@ -38,7 +38,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Rebounds Average"
+        android:id="@+id/labelReboundsAvg" android:text="Rebounds Average"
         android:textStyle="bold" />
 
     <EditText
@@ -53,7 +53,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Assists Average"
+        android:id="@+id/labelAssistsAvg" android:text="Assists Average"
         android:textStyle="bold" />
 
     <EditText

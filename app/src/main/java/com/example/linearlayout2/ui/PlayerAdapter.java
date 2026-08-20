@@ -17,6 +17,8 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
     private List<Player> players = new ArrayList<>();
     private OnPlayerClickListener listener;
     private String userRole = "Student";
+    private String sportName = "Basketball";
+    public void setSportName(String sport) { sportName = sport == null ? "Basketball" : sport; notifyDataSetChanged(); }
 
     public interface OnPlayerClickListener {
         void onPlayerClick(Player player);
@@ -53,7 +55,7 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
     @Override
     public void onBindViewHolder(@NonNull PlayerViewHolder holder, int position) {
         Player player = players.get(position);
-        holder.bind(player, userRole);
+        holder.bind(player, userRole, sportName);
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onPlayerClick(player);
@@ -84,7 +86,7 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
             this.binding = binding;
         }
 
-        public void bind(Player player, String role) {
+        public void bind(Player player, String role, String sportName) {
             binding.playerName.setText(player.getName());
             binding.playerPosition.setText(player.getPosition());
             binding.playerGender.setText(player.getGender());
@@ -94,6 +96,12 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
             binding.txtPointsValue.setText(String.valueOf(player.getPointsAvg()));
             binding.txtReboundsValue.setText(String.valueOf(player.getReboundsAvg()));
             binding.txtAssistsValue.setText(String.valueOf(player.getAssistsAvg()));
+            binding.labelGames.setText(sportName.equalsIgnoreCase("Swimming") ? "Distance: " : "Games: ");
+            if (sportName.equalsIgnoreCase("Hockey") || sportName.equalsIgnoreCase("Football")) { binding.labelPoints.setText("Goals: "); binding.labelRebounds.setText("Clean Sheets: "); binding.labelAssists.setText("Assists: "); }
+            else if (sportName.equalsIgnoreCase("Rugby")) { binding.labelPoints.setText("Tries: "); binding.labelRebounds.setText("Points/Carries: "); binding.labelAssists.setText("Assists: "); }
+            else if (sportName.equalsIgnoreCase("Swimming")) { binding.labelPoints.setText("Times: "); binding.labelRebounds.setText("Pace: "); binding.labelAssists.setText("Split: "); }
+            else if (sportName.equalsIgnoreCase("Martial Arts")) { binding.labelPoints.setText("Wins: "); binding.labelRebounds.setText("Losses: "); binding.labelAssists.setText("KO: "); }
+            else { binding.labelPoints.setText("PPG: "); binding.labelRebounds.setText("RPG: "); binding.labelAssists.setText("APG: "); }
 
             boolean isAdmin = "Admin".equals(role);
             binding.btnUpdateStats.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);

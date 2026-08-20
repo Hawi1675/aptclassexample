@@ -40,6 +40,7 @@ public class ViewPlayersActivity extends AppCompatActivity {
         if (gender == null) gender = "Male";
 
         binding.toolbar.setTitle(gender + " " + sportName + " Players");
+        // The adapter uses this sport to render the correct stat labels on every player card.
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -63,6 +64,7 @@ public class ViewPlayersActivity extends AppCompatActivity {
 
     private void setupRecyclerView() {
         adapter = new PlayerAdapter();
+        adapter.setSportName(getIntent().getStringExtra("EXTRA_SPORT_NAME"));
         adapter.setOnPlayerClickListener(new PlayerAdapter.OnPlayerClickListener() {
             @Override
             public void onPlayerClick(Player player) {
@@ -122,6 +124,17 @@ public class ViewPlayersActivity extends AppCompatActivity {
         dialogBinding.editPointsAvg.setText(String.valueOf(player.getPointsAvg()));
         dialogBinding.editReboundsAvg.setText(String.valueOf(player.getReboundsAvg()));
         dialogBinding.editAssistsAvg.setText(String.valueOf(player.getAssistsAvg()));
+        String sport = getIntent().getStringExtra("EXTRA_SPORT_NAME");
+        if (sport == null) sport = "Basketball";
+        if (sport.equalsIgnoreCase("Hockey") || sport.equalsIgnoreCase("Football")) {
+            dialogBinding.labelPointsAvg.setText("Goals"); dialogBinding.labelReboundsAvg.setText("Clean Sheets"); dialogBinding.labelAssistsAvg.setText("Assists");
+        } else if (sport.equalsIgnoreCase("Rugby")) {
+            dialogBinding.labelGamesPlayed.setText("Games Played"); dialogBinding.labelPointsAvg.setText("Tries"); dialogBinding.labelReboundsAvg.setText("Points / Carries"); dialogBinding.labelAssistsAvg.setText("Assists");
+        } else if (sport.equalsIgnoreCase("Swimming")) {
+            dialogBinding.labelGamesPlayed.setText("Distance"); dialogBinding.labelPointsAvg.setText("Times"); dialogBinding.labelReboundsAvg.setText("Pace"); dialogBinding.labelAssistsAvg.setText("Split");
+        } else if (sport.equalsIgnoreCase("Martial Arts")) {
+            dialogBinding.labelGamesPlayed.setText("Games Played"); dialogBinding.labelPointsAvg.setText("Wins"); dialogBinding.labelReboundsAvg.setText("Losses"); dialogBinding.labelAssistsAvg.setText("KO");
+        }
 
         new AlertDialog.Builder(this)
                 .setTitle("Update Stats: " + player.getName())

@@ -87,6 +87,14 @@ public class SportRepository {
         return firestore.collection(getPlayersCollection()).document(id).update(updates);
     }
 
+    public Task<Void> updatePlayerDetails(String id, String name, String position, String school) {
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("Player Name", name);
+        updates.put("Playing Position", position);
+        updates.put("school", school);
+        return firestore.collection(getPlayersCollection()).document(id).update(updates);
+    }
+
     public Task<Void> updatePlayerHonors(String id, String honors) {
         Map<String, Object> updates = new HashMap<>();
         updates.put("honors", honors);
@@ -114,6 +122,13 @@ public class SportRepository {
         updates.put("score1", score1);
         updates.put("score2", score2);
         updates.put("status", status);
+        return firestore.collection(getMatchesCollection()).document(id).update(updates);
+    }
+
+    public Task<Void> updateMatchDetails(String id, String team1, String team2, String venue, String date, String time) {
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("team1", team1); updates.put("team2", team2);
+        updates.put("venue", venue); updates.put("dateText", date); updates.put("timeText", time);
         return firestore.collection(getMatchesCollection()).document(id).update(updates);
     }
 

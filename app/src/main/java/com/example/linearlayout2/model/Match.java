@@ -10,6 +10,9 @@ public class Match {
     private int score2;
     private String status; // "Fixture" or "Finished"
     private Timestamp timestamp;
+    private String venue;
+    private String dateText;
+    private String timeText;
 
     public Match() {
         // Required for Firebase
@@ -44,4 +47,10 @@ public class Match {
 
     public Timestamp getTimestamp() { return timestamp; }
     public void setTimestamp(Timestamp timestamp) { this.timestamp = timestamp; }
+    public String getVenue() { return venue; }
+    public void setVenue(String venue) { this.venue = venue; }
+    public String getDateText() { return dateText; }
+    public void setDateText(String dateText) { this.dateText = dateText; }
+    public String getTimeText() { return timeText; }
+    public void setTimeText(String timeText) { this.timeText = timeText; }
 }

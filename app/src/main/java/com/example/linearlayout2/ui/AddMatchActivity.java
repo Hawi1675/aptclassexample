@@ -15,6 +15,7 @@ import com.example.linearlayout2.databinding.ActivityAddMatchBinding;
 import com.example.linearlayout2.model.Match;
 import com.example.linearlayout2.viewmodel.SportViewModel;
 import com.google.firebase.Timestamp;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Date;
 
@@ -44,6 +45,7 @@ public class AddMatchActivity extends AppCompatActivity {
         SportViewModel.Factory factory = new SportViewModel.Factory(sportName, gender);
         viewModel = new ViewModelProvider(this, factory).get(SportViewModel.class);
 
+        if (!isAdmin()) { Toast.makeText(this, "Only administrators can schedule matches", Toast.LENGTH_SHORT).show(); finish(); return; }
         setupObservers();
         setupListeners();
     }
@@ -79,7 +81,12 @@ public class AddMatchActivity extends AppCompatActivity {
             }
 
             Match match = new Match(team1, team2, 0, 0, "Fixture", new Timestamp(new Date()));
+            match.setVenue(binding.venueInput.getText().toString().trim());
+            match.setDateText(binding.dateInput.getText().toString().trim());
+            match.setTimeText(binding.timeInput.getText().toString().trim());
             viewModel.addMatch(match);
         });
     }
+
+    private boolean isAdmin() { return FirebaseAuth.getInstance().getCurrentUser() != null && "wenwahawi@gmail.com".equalsIgnoreCase(FirebaseAuth.getInstance().getCurrentUser().getEmail()); }
 }

@@ -27,6 +27,7 @@ public class GenericSportDashboardActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityGenericSportDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        AdminPhotoManager.attach(this, binding.getRoot());
 
         sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
         if (sportName == null) sportName = "Sport";

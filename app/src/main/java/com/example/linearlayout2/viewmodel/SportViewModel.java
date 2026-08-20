@@ -154,6 +154,13 @@ public class SportViewModel extends ViewModel {
         });
     }
 
+    public void updatePlayerDetails(String id, String name, String position, String school) {
+        repository.updatePlayerDetails(id, name, position, school).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) fetchPlayers();
+            else errorMessage.setValue("Failed to update player");
+        });
+    }
+
     public void updatePlayerHonors(String id, String honors) {
         repository.updatePlayerHonors(id, honors).addOnCompleteListener(task -> {
             if (task.isSuccessful()) fetchPlayers();
@@ -217,6 +224,13 @@ public class SportViewModel extends ViewModel {
             } else {
                 errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Failed to update score");
             }
+        });
+    }
+
+    public void updateMatchDetails(String id, String team1, String team2, String venue, String date, String time) {
+        repository.updateMatchDetails(id, team1, team2, venue, date, time).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) fetchMatches();
+            else errorMessage.setValue("Failed to update match");
         });
     }
 

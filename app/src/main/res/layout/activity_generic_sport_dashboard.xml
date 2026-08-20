@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="Select Action"
-            android:textColor="@color/white"
+            android:textColor="#17213D"
             android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@id/toolbar"
@@ -41,14 +41,14 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardApply"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="40dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/txtTitle"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -62,8 +62,8 @@
 
                 <ImageView
                     android:id="@+id/imgApply"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Apply" />
 
@@ -73,8 +73,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="Apply to Team"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textColor="#17213D"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -84,14 +84,14 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardPlayers"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/cardApply"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -105,8 +105,8 @@
 
                 <ImageView
                     android:id="@+id/imgPlayers"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="View Players" />
 
@@ -115,8 +115,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="View Players"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textColor="#17213D"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -126,14 +126,14 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardResults"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/cardPlayers"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -147,8 +147,8 @@
 
                 <ImageView
                     android:id="@+id/imgResults"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="View Results" />
 
@@ -157,8 +157,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="View Results"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textColor="#17213D"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -168,14 +168,14 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardStandings"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/cardResults"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -189,8 +189,8 @@
 
                 <ImageView
                     android:id="@+id/imgStandings"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Standings" />
 
@@ -199,8 +199,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="Standings"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textColor="#17213D"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -210,14 +210,14 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardAchievements"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/cardStandings"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -231,8 +231,8 @@
 
                 <ImageView
                     android:id="@+id/imgAchievements"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Achievements" />
 
@@ -241,8 +241,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="Achievements"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textColor="#17213D"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -252,14 +252,14 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardManageRegistrations"
             android:layout_width="0dp"
-            android:layout_height="110dp"
+            android:layout_height="120dp"
             android:layout_marginTop="20dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/cardAchievements"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -274,8 +274,8 @@
 
                 <ImageView
                     android:id="@+id/imgManageRegistrations"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Manage Registrations" />
 
@@ -284,8 +284,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="Manage Registrations"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textColor="#17213D"
+                    android:textSize="26sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>

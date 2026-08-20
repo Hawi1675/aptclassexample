@@ -30,27 +30,27 @@
             android:id="@+id/txtTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="64dp"
+            android:layout_marginTop="32dp"
             android:text="Choose Category"
-            android:textColor="@color/white"
-            android:textSize="32sp"
+            android:textColor="#17213D"
+            android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@id/toolbar"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            />
 
         <!-- Male Card -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardMale"
             android:layout_width="0dp"
-            android:layout_height="150dp"
-            android:layout_marginTop="40dp"
+            android:layout_height="88dp"
+            android:layout_marginTop="24dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/txtTitle"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -63,19 +63,20 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
+                    android:id="@+id/maleSportIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Male"
-                    app:tint="@color/primary" />
+                    />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="Male"
-                    android:textColor="@color/white"
-                    android:textSize="28sp"
+                    android:textColor="#17213D"
+                    android:textSize="18sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -85,14 +86,14 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardFemale"
             android:layout_width="0dp"
-            android:layout_height="150dp"
+            android:layout_height="88dp"
             android:layout_marginTop="24dp"
             android:clickable="true"
             android:focusable="true"
             android:stateListAnimator="@animator/button_click"
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardBackgroundColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/cardMale"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -106,19 +107,20 @@
                 android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
+                    android:id="@+id/femaleSportIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="Female"
-                    app:tint="@color/primary" />
+                    />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:text="Female"
-                    android:textColor="@color/white"
-                    android:textSize="28sp"
+                    android:textColor="#17213D"
+                    android:textSize="18sp"
                     android:textStyle="bold"/>
 
             </LinearLayout>
