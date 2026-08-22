@@ -6,6 +6,7 @@ public class Player {
     private String position;
     private String gender;
     private String school;
+    private String height;
     private int gamesPlayed;
     private double pointsAvg;
     private double reboundsAvg;
@@ -42,6 +43,8 @@ public class Player {
 
     public String getSchool() { return school; }
     public void setSchool(String school) { this.school = school; }
+    public String getHeight() { return height; }
+    public void setHeight(String height) { this.height = height; }
 
     public int getGamesPlayed() { return gamesPlayed; }
     public void setGamesPlayed(int gamesPlayed) { this.gamesPlayed = gamesPlayed; }

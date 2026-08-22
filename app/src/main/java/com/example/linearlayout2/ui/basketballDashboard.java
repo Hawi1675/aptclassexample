@@ -27,7 +27,6 @@ public class basketballDashboard extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityBasketballDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        AdminPhotoManager.attach(this, binding.getRoot());
 
         gender = getIntent().getStringExtra("EXTRA_GENDER");
         if (gender == null) gender = "";

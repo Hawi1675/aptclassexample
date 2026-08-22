@@ -22,14 +22,12 @@ public class GenderSelectionActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityGenderSelectionBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        AdminPhotoManager.attach(this, binding.getRoot());
 
         sportName = getIntent().getStringExtra("EXTRA_SPORT_NAME");
         if (sportName == null) sportName = "Sport";
-        if ("Basketball".equalsIgnoreCase(sportName)) {
-            binding.maleSportIcon.setImageResource(com.example.linearlayout2.R.drawable.ic_launcher_foreground);
-            binding.femaleSportIcon.setImageResource(com.example.linearlayout2.R.drawable.ic_launcher_foreground);
-        }
+        // Attach after sportName is available so the manager can restore the
+        // photos using the same key that was used when they were saved.
+        // Do not reset the icons here: that would overwrite an admin photo.
 
         binding.toolbar.setTitle(sportName + " Category");
         binding.toolbar.setNavigationOnClickListener(v -> NavigationUtils.finishWithAnimation(this));
@@ -43,6 +41,7 @@ public class GenderSelectionActivity extends AppCompatActivity {
         binding.cardMale.setOnClickListener(v -> navigateToDashboard("Male"));
         binding.cardFemale.setOnClickListener(v -> navigateToDashboard("Female"));
     }
+
 
     private void navigateToDashboard(String gender) {
         Intent intent = new Intent(this, GenericSportDashboardActivity.class);

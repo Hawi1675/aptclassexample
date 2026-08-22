@@ -1,0 +1,2 @@
+package com.example.linearlayout2.ui;
+public final class RolePermissions { private RolePermissions(){} public static boolean canManageContent(String role){return "Admin".equalsIgnoreCase(role)||"Coach".equalsIgnoreCase(role);} public static boolean canDelete(String role){return "Admin".equalsIgnoreCase(role);} public static boolean isPlayer(String role){return "Player".equalsIgnoreCase(role)||"Student".equalsIgnoreCase(role);} }

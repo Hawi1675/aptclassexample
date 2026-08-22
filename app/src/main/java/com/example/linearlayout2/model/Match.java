@@ -13,6 +13,8 @@ public class Match {
     private String venue;
     private String dateText;
     private String timeText;
+    private String competition;
+    private String season;
 
     public Match() {
         // Required for Firebase
@@ -53,4 +55,8 @@ public class Match {
     public void setDateText(String dateText) { this.dateText = dateText; }
     public String getTimeText() { return timeText; }
     public void setTimeText(String timeText) { this.timeText = timeText; }
+    public String getCompetition() { return competition; }
+    public void setCompetition(String competition) { this.competition = competition; }
+    public String getSeason() { return season; }
+    public void setSeason(String season) { this.season = season; }
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">linearlayout2</string>
+    <string name="app_name">BETA 2</string>
     <string name="aboutBB">Basketball is a fast-paced team sport where two opposing squads of five players compete on a rectangular court. The primary objective is to score points by shooting the ball through an elevated hoop while adhering to strict dribbling and passing rules</string>
 
     <string name="login_title">Login</string>
@@ -56,9 +56,8 @@
         <item>Metro Hawks</item>
     </string-array>
     <string-array name="competitions">
-        <item>Men\'s Basketball - Division I</item>
-        <item>Women\'s Basketball - Division I</item>
-        <item>League Competition</item>
+        <item>League</item>
+        <item>University</item>
     </string-array>
     <string-array name="standing_types"><item>League Standings</item><item>University Standings</item></string-array>
 </resources>

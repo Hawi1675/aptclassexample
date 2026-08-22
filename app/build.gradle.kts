@@ -13,12 +13,15 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "SUPABASE_URL", "\"https://ieqcyntnbrslmxfdbsmf.supabase.co\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_zwXHXilXtEnqhXpHzrobeA_TnueLGY6\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     buildTypes {
@@ -38,6 +41,7 @@ android {
 
 dependencies {implementation(platform("com.google.firebase:firebase-bom:34.17.0"))
     implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-storage")
 
     
 

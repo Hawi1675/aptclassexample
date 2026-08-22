@@ -112,6 +112,7 @@ public class SportViewModel extends ViewModel {
         player.setPosition(doc.getString("Playing Position"));
         player.setGender(doc.getString("Gender"));
         player.setSchool(doc.getString("school"));
+        player.setHeight(doc.getString("height"));
 
         Long games = doc.getLong("gamesPlayed");
         Double points = doc.getDouble("pointsAvg");
@@ -155,7 +156,10 @@ public class SportViewModel extends ViewModel {
     }
 
     public void updatePlayerDetails(String id, String name, String position, String school) {
-        repository.updatePlayerDetails(id, name, position, school).addOnCompleteListener(task -> {
+        updatePlayerDetails(id, name, position, school, "");
+    }
+    public void updatePlayerDetails(String id, String name, String position, String school, String height) {
+        repository.updatePlayerDetails(id, name, position, school, height).addOnCompleteListener(task -> {
             if (task.isSuccessful()) fetchPlayers();
             else errorMessage.setValue("Failed to update player");
         });

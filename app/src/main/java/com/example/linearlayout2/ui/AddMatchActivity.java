@@ -81,6 +81,8 @@ public class AddMatchActivity extends AppCompatActivity {
             }
 
             Match match = new Match(team1, team2, 0, 0, "Fixture", new Timestamp(new Date()));
+            match.setCompetition(binding.competitionSpinner.getSelectedItem().toString());
+            match.setSeason(SeasonManager.active(this));
             match.setVenue(binding.venueInput.getText().toString().trim());
             match.setDateText(binding.dateInput.getText().toString().trim());
             match.setTimeText(binding.timeInput.getText().toString().trim());

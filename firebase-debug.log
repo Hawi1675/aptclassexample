@@ -1,0 +1,138 @@
+[debug] [2026-08-21T01:41:53.705Z] ----------------------------------------------------------------------
+[debug] [2026-08-21T01:41:53.716Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\wenwa\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js login --no-localhost
+[debug] [2026-08-21T01:41:53.716Z] CLI Version:   15.28.1
+[debug] [2026-08-21T01:41:53.716Z] Platform:      win32
+[debug] [2026-08-21T01:41:53.716Z] Node Version:  v24.19.0
+[debug] [2026-08-21T01:41:53.717Z] Detected Agent: codex_cli
+[debug] [2026-08-21T01:41:53.717Z] Time:          Fri Aug 21 2026 04:41:53 GMT+0300 (East Africa Time)
+[debug] [2026-08-21T01:41:53.717Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-08-21T01:41:53.752Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-08-21T01:41:54.082Z] >>> [apiv2][query] POST https://auth.firebase.tools/attest [none]
+[debug] [2026-08-21T01:41:54.082Z] >>> [apiv2][body] POST https://auth.firebase.tools/attest {"session_id":"5ded18d4-14d9-4d7c-8fd3-53502d61fc02"}
+[debug] [2026-08-21T01:41:54.784Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-08-21T01:41:54.784Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2026-08-21T01:41:55.185Z] <<< [apiv2][status] POST https://auth.firebase.tools/attest 200
+[debug] [2026-08-21T01:44:23.522Z] ----------------------------------------------------------------------
+[debug] [2026-08-21T01:44:23.536Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\wenwa\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js login 4/0ATsMZqBl1LsTbmdpbMporo5meDCOrYgjPPCxbr38JEFi_4HxRZWOptU9CIW9ElFzz8EgrQ
+[debug] [2026-08-21T01:44:23.536Z] CLI Version:   15.28.1
+[debug] [2026-08-21T01:44:23.537Z] Platform:      win32
+[debug] [2026-08-21T01:44:23.537Z] Node Version:  v24.19.0
+[debug] [2026-08-21T01:44:23.537Z] Detected Agent: codex_cli
+[debug] [2026-08-21T01:44:23.537Z] Time:          Fri Aug 21 2026 04:44:23 GMT+0300 (East Africa Time)
+[debug] [2026-08-21T01:44:23.538Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-08-21T01:44:23.846Z] >>> [apiv2][query] POST https://accounts.google.com/o/oauth2/token [none]
+[debug] [2026-08-21T01:44:23.846Z] >>> [apiv2][body] POST https://accounts.google.com/o/oauth2/token [omitted]
+[debug] [2026-08-21T01:44:24.394Z] <<< [apiv2][status] POST https://accounts.google.com/o/oauth2/token 200
+[debug] [2026-08-21T01:45:15.938Z] ----------------------------------------------------------------------
+[debug] [2026-08-21T01:45:15.950Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\wenwa\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only storage
+[debug] [2026-08-21T01:45:15.951Z] CLI Version:   15.28.1
+[debug] [2026-08-21T01:45:15.951Z] Platform:      win32
+[debug] [2026-08-21T01:45:15.951Z] Node Version:  v24.19.0
+[debug] [2026-08-21T01:45:15.951Z] Detected Agent: codex_cli
+[debug] [2026-08-21T01:45:15.951Z] Time:          Fri Aug 21 2026 04:45:15 GMT+0300 (East Africa Time)
+[debug] [2026-08-21T01:45:15.952Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-08-21T01:45:18.265Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-08-21T01:45:18.266Z] > authorizing via signed-in user (wenwahawi@gmail.com)
+[debug] [2026-08-21T01:45:18.266Z] [iam] checking project usiu-sports-4d99a for permissions ["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]
+[debug] [2026-08-21T01:45:18.293Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:18.293Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:18.295Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions [none]
+[debug] [2026-08-21T01:45:18.295Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions  x-goog-user-project=usiu-sports-4d99a
+[debug] [2026-08-21T01:45:18.295Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[debug] [2026-08-21T01:45:19.785Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions 200
+[debug] [2026-08-21T01:45:19.785Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[info] 
+[info] === Deploying to 'usiu-sports-4d99a'...
+[info] 
+[info] i  deploying storage 
+[info] i  storage: ensuring required API firebasestorage.googleapis.com is enabled... 
+[debug] [2026-08-21T01:45:19.789Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:19.790Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:19.790Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com [none]
+[debug] [2026-08-21T01:45:19.790Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com  x-goog-user-project=usiu-sports-4d99a
+[debug] [2026-08-21T01:45:21.579Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com 200
+[debug] [2026-08-21T01:45:21.580Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com [omitted]
+[warn] !  storage: missing required API firebasestorage.googleapis.com. Enabling now... 
+[debug] [2026-08-21T01:45:21.580Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:21.580Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:21.580Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com:enable [none]
+[debug] [2026-08-21T01:45:21.581Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com:enable  x-goog-user-project=usiu-sports-4d99a
+[debug] [2026-08-21T01:45:23.585Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com:enable 200
+[debug] [2026-08-21T01:45:23.585Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/usiu-sports-4d99a/services/firebasestorage.googleapis.com:enable [omitted]
+[debug] [2026-08-21T01:45:33.605Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:33.605Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T01:45:33.606Z] >>> [apiv2][query] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket [none]
+[debug] [2026-08-21T01:45:34.700Z] <<< [apiv2][status] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket 404
+[debug] [2026-08-21T01:45:34.700Z] <<< [apiv2][body] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket {"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND"}}
+[error] 
+[error] Error: Firebase Storage has not been set up on project 'usiu-sports-4d99a'. Go to https://console.firebase.google.com/project/usiu-sports-4d99a/storage and click 'Get Started' to set up Firebase Storage.
+[debug] [2026-08-21T02:14:56.502Z] ----------------------------------------------------------------------
+[debug] [2026-08-21T02:14:56.519Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\wenwa\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only storage
+[debug] [2026-08-21T02:14:56.519Z] CLI Version:   15.28.1
+[debug] [2026-08-21T02:14:56.519Z] Platform:      win32
+[debug] [2026-08-21T02:14:56.520Z] Node Version:  v24.19.0
+[debug] [2026-08-21T02:14:56.520Z] Detected Agent: codex_cli
+[debug] [2026-08-21T02:14:56.520Z] Time:          Fri Aug 21 2026 05:14:56 GMT+0300 (East Africa Time)
+[debug] [2026-08-21T02:14:56.520Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-08-21T02:14:59.153Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-08-21T02:14:59.153Z] > authorizing via signed-in user (wenwahawi@gmail.com)
+[debug] [2026-08-21T02:14:59.154Z] [iam] checking project usiu-sports-4d99a for permissions ["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]
+[debug] [2026-08-21T02:14:59.173Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T02:14:59.173Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T02:14:59.174Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions [none]
+[debug] [2026-08-21T02:14:59.175Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions  x-goog-user-project=usiu-sports-4d99a
+[debug] [2026-08-21T02:14:59.175Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[debug] [2026-08-21T02:15:01.497Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions 200
+[debug] [2026-08-21T02:15:01.497Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[info] 
+[info] === Deploying to 'usiu-sports-4d99a'...
+[info] 
+[info] i  deploying storage 
+[info] i  storage: ensuring required API firebasestorage.googleapis.com is enabled... 
+[debug] [2026-08-21T02:15:01.502Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T02:15:01.502Z] Checked if tokens are valid: true, expires at: 1787280263394
+[debug] [2026-08-21T02:15:01.503Z] >>> [apiv2][query] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket [none]
+[debug] [2026-08-21T02:15:03.121Z] <<< [apiv2][status] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket 404
+[debug] [2026-08-21T02:15:03.121Z] <<< [apiv2][body] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket {"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND"}}
+[error] 
+[error] Error: Firebase Storage has not been set up on project 'usiu-sports-4d99a'. Go to https://console.firebase.google.com/project/usiu-sports-4d99a/storage and click 'Get Started' to set up Firebase Storage.
+[debug] [2026-08-21T23:56:13.841Z] ----------------------------------------------------------------------
+[debug] [2026-08-21T23:56:13.850Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\wenwa\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only storage
+[debug] [2026-08-21T23:56:13.851Z] CLI Version:   15.28.1
+[debug] [2026-08-21T23:56:13.851Z] Platform:      win32
+[debug] [2026-08-21T23:56:13.851Z] Node Version:  v24.19.0
+[debug] [2026-08-21T23:56:13.851Z] Detected Agent: codex_cli
+[debug] [2026-08-21T23:56:13.851Z] Time:          Sat Aug 22 2026 02:56:13 GMT+0300 (East Africa Time)
+[debug] [2026-08-21T23:56:13.851Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-08-21T23:56:18.708Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-08-21T23:56:18.708Z] > authorizing via signed-in user (wenwahawi@gmail.com)
+[debug] [2026-08-21T23:56:18.708Z] [iam] checking project usiu-sports-4d99a for permissions ["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]
+[debug] [2026-08-21T23:56:18.741Z] Checked if tokens are valid: false, expires at: 1787280263394
+[debug] [2026-08-21T23:56:18.742Z] Checked if tokens are valid: false, expires at: 1787280263394
+[debug] [2026-08-21T23:56:18.742Z] > refreshing access token with scopes: []
+[debug] [2026-08-21T23:56:18.747Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-08-21T23:56:18.747Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-08-21T23:56:19.208Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-08-21T23:56:19.208Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-08-21T23:56:19.221Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions [none]
+[debug] [2026-08-21T23:56:19.222Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions  x-goog-user-project=usiu-sports-4d99a
+[debug] [2026-08-21T23:56:19.222Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[debug] [2026-08-21T23:56:20.754Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions 200
+[debug] [2026-08-21T23:56:20.754Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/usiu-sports-4d99a:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[info] 
+[info] === Deploying to 'usiu-sports-4d99a'...
+[info] 
+[info] i  deploying storage 
+[info] i  storage: ensuring required API firebasestorage.googleapis.com is enabled... 
+[debug] [2026-08-21T23:56:20.758Z] Checked if tokens are valid: true, expires at: 1787360178209
+[debug] [2026-08-21T23:56:20.759Z] Checked if tokens are valid: true, expires at: 1787360178209
+[debug] [2026-08-21T23:56:20.759Z] >>> [apiv2][query] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket [none]
+[debug] [2026-08-21T23:56:21.776Z] <<< [apiv2][status] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket 404
+[debug] [2026-08-21T23:56:21.777Z] <<< [apiv2][body] GET https://firebasestorage.googleapis.com/v1alpha/projects/usiu-sports-4d99a/defaultBucket {"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND"}}
+[error] 
+[error] Error: Firebase Storage has not been set up on project 'usiu-sports-4d99a'. Go to https://console.firebase.google.com/project/usiu-sports-4d99a/storage and click 'Get Started' to set up Firebase Storage.

@@ -10,7 +10,7 @@
     app:cardElevation="8dp"
     app:cardBackgroundColor="@color/surfaceVariant"
     app:strokeWidth="1dp"
-    app:strokeColor="#E5E7EB">
+    app:strokeColor="@color/design_border">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -93,7 +93,7 @@
                 android:layout_weight="1"
                 android:text="Trial"
                 android:textAllCaps="false"
-                android:textColor="#2563EB"
+                android:textColor="@color/status_info"
                 android:backgroundTint="@color/card_surface" />
 
             <Button
@@ -103,8 +103,8 @@
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:text="Reject"
-                android:textColor="#DC2626"
-                android:backgroundTint="#FDE2E2" />
+                android:textColor="@color/status_loss"
+                android:backgroundTint="@color/background_reject" />
 
             <Button
                 android:id="@+id/btnApprove"
@@ -113,7 +113,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:text="Approve"
-                android:backgroundTint="#4DBB83"
+                android:backgroundTint="@color/status_win"
                 android:textColor="@color/white" />
 
         </LinearLayout>

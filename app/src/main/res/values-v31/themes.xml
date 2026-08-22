@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><resources><style name="Theme.Linearlayout2" parent="Base.Theme.Linearlayout2"><item name="android:windowSplashScreenAnimatedIcon">@drawable/beta2_icon</item><item name="android:windowSplashScreenBackground">@color/usiu_blue</item></style></resources>

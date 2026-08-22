@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+  match /admin_photos/{photo} {
+      allow read: if request.auth != null;
+      allow write, delete: if request.auth != null
+        && request.auth.token.email == 'wenwahawi@gmail.com';
+    }
+  }
+  match /icons/{icon} {
+    allow read: if request.auth != null;
+    allow write, delete: if request.auth != null
+      && request.auth.token.email == 'wenwahawi@gmail.com';
+  }
+}

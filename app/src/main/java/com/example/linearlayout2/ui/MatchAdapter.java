@@ -83,10 +83,10 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
             binding.team2Score.setText(String.valueOf(match.getScore2()));
             binding.matchStatus.setText(match.getStatus());
 
-            boolean isAdmin = "Admin".equals(role);
-            binding.btnUpdateScore.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
-            binding.btnDeleteMatch.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
-            binding.btnEditMatch.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
+            boolean canManage = RolePermissions.canManageContent(role);
+            binding.btnUpdateScore.setVisibility(canManage ? android.view.View.VISIBLE : android.view.View.GONE);
+            binding.btnDeleteMatch.setVisibility(RolePermissions.canDelete(role) ? android.view.View.VISIBLE : android.view.View.GONE);
+            binding.btnEditMatch.setVisibility(canManage ? android.view.View.VISIBLE : android.view.View.GONE);
         }
     }
 }

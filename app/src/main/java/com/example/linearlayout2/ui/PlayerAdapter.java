@@ -90,6 +90,7 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
             binding.playerName.setText(player.getName());
             binding.playerPosition.setText(player.getPosition());
             binding.playerGender.setText(player.getGender());
+            binding.playerHeight.setText(player.getHeight() == null || player.getHeight().trim().isEmpty() ? "N/A" : player.getHeight());
             binding.playerSchool.setText(player.getSchool());
             
             binding.txtGamesValue.setText(String.valueOf(player.getGamesPlayed()));
@@ -101,11 +102,12 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.PlayerView
             else if (sportName.equalsIgnoreCase("Rugby")) { binding.labelPoints.setText("Tries: "); binding.labelRebounds.setText("Points/Carries: "); binding.labelAssists.setText("Assists: "); }
             else if (sportName.equalsIgnoreCase("Swimming")) { binding.labelPoints.setText("Times: "); binding.labelRebounds.setText("Pace: "); binding.labelAssists.setText("Split: "); }
             else if (sportName.equalsIgnoreCase("Martial Arts")) { binding.labelPoints.setText("Wins: "); binding.labelRebounds.setText("Losses: "); binding.labelAssists.setText("KO: "); }
-            else { binding.labelPoints.setText("PPG: "); binding.labelRebounds.setText("RPG: "); binding.labelAssists.setText("APG: "); }
+            else if (sportName.equalsIgnoreCase("Basketball")) { binding.labelPoints.setText("Points: "); binding.labelRebounds.setText("Rebounds: "); binding.labelAssists.setText("Assists: "); }
+            else { binding.labelPoints.setText("Points: "); binding.labelRebounds.setText("Rebounds: "); binding.labelAssists.setText("Assists: "); }
 
-            boolean isAdmin = "Admin".equals(role);
-            binding.btnUpdateStats.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
-            binding.btnDeletePlayer.setVisibility(isAdmin ? android.view.View.VISIBLE : android.view.View.GONE);
+            boolean canManage = RolePermissions.canManageContent(role);
+            binding.btnUpdateStats.setVisibility(canManage ? android.view.View.VISIBLE : android.view.View.GONE);
+            binding.btnDeletePlayer.setVisibility(RolePermissions.canDelete(role) ? android.view.View.VISIBLE : android.view.View.GONE);
         }
     }
 }

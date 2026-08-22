@@ -37,4 +37,11 @@
 
     <color name="gray_700">#FF6B7280</color>
     <color name="gray_800">#FF1C2541</color>
+
+    <!-- Semantic status colors for Dark Theme -->
+    <color name="status_win">#FF4DBB83</color>
+    <color name="status_loss">#FFE05252</color>
+    <color name="status_upcoming">#FFF5662B</color>
+    <color name="status_info">#FF2563EB</color>
+    <color name="background_reject">#33DC2626</color>
 </resources>

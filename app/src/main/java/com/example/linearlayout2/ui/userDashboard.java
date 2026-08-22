@@ -16,8 +16,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.linearlayout2.R;
 import com.example.linearlayout2.databinding.ActivityUserDashboardBinding;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class userDashboard extends AppCompatActivity {
 
@@ -25,11 +30,20 @@ public class userDashboard extends AppCompatActivity {
     private boolean hasResumedOnce = false;
     private boolean announcementsBuilt = false;
     private boolean gamesBuilt = false;
+    private final java.util.HashSet<String> cloudLoaded = new java.util.HashSet<>();
 
     @Override protected void onPause() { super.onPause(); persistCards(binding.gamesContent, "games"); persistCards(binding.newsContent, "news"); }
+    @Override protected void onStop() { persistCards(binding.gamesContent, "games"); persistCards(binding.newsContent, "news"); super.onStop(); }
 
-    private void persistCards(android.widget.LinearLayout content, String key) { if (content == null) return; android.content.SharedPreferences.Editor e=getSharedPreferences("dashboard_content",MODE_PRIVATE).edit(); int n=0; int start=key.equals("games")?5:2; for(int i=start;i<content.getChildCount();i++){View v=content.getChildAt(i); if(v instanceof TextView && !(v instanceof Button)){String text=((TextView)v).getText().toString(); if(text.length()>20){e.putString(key+"_"+n,text);n++;}}} e.putInt(key+"_count",n).apply(); }
-    private void restoreCards(android.widget.LinearLayout content, String key, int start) { android.content.SharedPreferences p=getSharedPreferences("dashboard_content",MODE_PRIVATE); int n=p.getInt(key+"_count",0); int j=0; for(int i=start;i<content.getChildCount()&&j<n;i++){View v=content.getChildAt(i);if(v instanceof TextView){((TextView)v).setText(p.getString(key+"_"+j,""));j++;}} }
+    private void persistCards(android.widget.LinearLayout content, String key) { if (content == null) return; android.content.SharedPreferences.Editor e=getSharedPreferences("dashboard_content",MODE_PRIVATE).edit(); int n=0; int start=key.equals("games")?2:2; ArrayList<String> saved=new ArrayList<>(); for(int i=start;i<content.getChildCount();i++){View v=content.getChildAt(i); if(v instanceof TextView && !(v instanceof Button) && !(v instanceof EditText)){String text=((TextView)v).getText().toString(); if(text.length()>20){e.putString(key+"_"+n,text);saved.add(text);n++;}}} e.putInt(key+"_count",n).apply(); saveCardsToCloud(key,saved); }
+    private void restoreCards(android.widget.LinearLayout content, String key, int start) { android.content.SharedPreferences p=getSharedPreferences("dashboard_content",MODE_PRIVATE); int n=p.getInt(key+"_count",0); int j=0; for(int i=start;i<content.getChildCount()&&j<n;i++){View v=content.getChildAt(i);if(v instanceof TextView && !(v instanceof Button) && !(v instanceof EditText)){((TextView)v).setText(p.getString(key+"_"+j,""));if(key.equals("games")&&isAdmin())v.setOnClickListener(x->editGameCardText((TextView)x));j++;}} loadCardsFromCloud(content,key,start); }
+
+    private void saveCardsToCloud(String key, ArrayList<String> cards) { if(!cloudLoaded.contains(key)) return; Map<String,Object> data=new HashMap<>(); data.put("cards",cards); FirebaseFirestore.getInstance().collection("dashboard_content").document(key).set(data).addOnFailureListener(e->Toast.makeText(this,"Could not save "+key+" cards",Toast.LENGTH_SHORT).show()); }
+    private void loadCardsFromCloud(LinearLayout content,String key,int start) { FirebaseFirestore.getInstance().collection("dashboard_content").document(key).get().addOnSuccessListener(snapshot->{ cloudLoaded.add(key); Object raw=snapshot.get("cards"); if(raw instanceof java.util.List){java.util.List<?> cards=(java.util.List<?>)raw; int j=0; for(int i=start;i<content.getChildCount()&&j<cards.size();i++){View v=content.getChildAt(i); if(v instanceof TextView&&!(v instanceof Button)&&!(v instanceof EditText)){((TextView)v).setText(String.valueOf(cards.get(j++)));}}} content.setVisibility(View.VISIBLE); }).addOnFailureListener(e->{cloudLoaded.add(key); content.setVisibility(View.VISIBLE);}); }
+
+    private void editGameCardText(TextView card) { EditText details=field("Edit complete match details"); details.setText(card.getText()); details.setMinLines(6); new AlertDialog.Builder(this).setTitle("Edit game").setView(details).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{card.setText(details.getText().toString().trim());persistCards(binding.gamesContent,"games");}).show(); }
+
+    private void filterGames(LinearLayout content, String sport) { for(int i=2;i<content.getChildCount();i++){ View item=content.getChildAt(i); if(item instanceof TextView){ String cardSport=String.valueOf(item.getTag()); item.setVisibility("All Sports".equals(sport)||cardSport.toLowerCase().contains(sport.toLowerCase())?View.VISIBLE:View.GONE); } } }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +51,6 @@ public class userDashboard extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityUserDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        AdminPhotoManager.attach(this, binding.getRoot());
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -56,8 +69,9 @@ public class userDashboard extends AppCompatActivity {
         binding.tabSports.setOnClickListener(v -> selectTab(binding.tabSports, "Sports"));
         binding.tabGames.setOnClickListener(v -> selectTab(binding.tabGames, "Games"));
         binding.tabNews.setOnClickListener(v -> selectTab(binding.tabNews, "News"));
+        binding.signOut.setOnClickListener(v -> signOut());
         binding.quickSportsDb.setOnClickListener(v -> binding.tabSports.performClick());
-        binding.quickGames.setOnClickListener(v -> binding.tabSports.performClick());
+        binding.quickGames.setOnClickListener(v -> binding.tabGames.performClick());
         binding.quickStandings.setOnClickListener(v -> Toast.makeText(this, "Standings are available from a sport page", Toast.LENGTH_SHORT).show());
         binding.quickTraining.setOnClickListener(v -> Toast.makeText(this, "Training schedule coming soon", Toast.LENGTH_SHORT).show());
 
@@ -76,12 +90,22 @@ public class userDashboard extends AppCompatActivity {
         showHomePage();
     }
 
+    private void signOut() {
+        new AlertDialog.Builder(this).setTitle("Sign out").setMessage("Are you sure you want to sign out?")
+                .setNegativeButton("Cancel", null).setPositiveButton("Sign out", (dialog, which) -> {
+                    FirebaseAuth.getInstance().signOut();
+                    Intent intent = new Intent(this, MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                }).show();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
-        if (hasResumedOnce) {
-            showHomePage();
-        }
+        // Keep the currently selected tab when returning from a results or
+        // news screen. Rebuilding the home page here used to make changes
+        // appear to revert.
         hasResumedOnce = true;
     }
 
@@ -95,6 +119,8 @@ public class userDashboard extends AppCompatActivity {
     }
 
     private void selectTab(TextView selected, String tabName) {
+        persistCards(binding.gamesContent, "games");
+        persistCards(binding.newsContent, "news");
         binding.tabHome.setTextColor(getColor(com.example.linearlayout2.R.color.onSurfaceVariant));
         binding.tabSports.setTextColor(getColor(com.example.linearlayout2.R.color.onSurfaceVariant));
         binding.tabGames.setTextColor(getColor(com.example.linearlayout2.R.color.onSurfaceVariant));
@@ -210,8 +236,8 @@ public class userDashboard extends AppCompatActivity {
         binding.newsContent.setVisibility(View.GONE);
         hideSportsCards();
         buildGamesPage();
-        binding.addGameButton.setVisibility(isAdmin() ? View.VISIBLE : View.GONE);
-        binding.deleteGameButton.setVisibility(isAdmin() ? View.VISIBLE : View.GONE);
+        binding.addGameButton.setVisibility(View.GONE);
+        binding.deleteGameButton.setVisibility(View.GONE);
         binding.addNewsButton.setVisibility(isAdmin() ? View.VISIBLE : View.GONE);
         binding.deleteNewsButton.setVisibility(isAdmin() ? View.VISIBLE : View.GONE);
         binding.editNewsButton.setVisibility(isAdmin() ? View.VISIBLE : View.GONE);
@@ -220,24 +246,34 @@ public class userDashboard extends AppCompatActivity {
 
     private void buildGamesPage() {
         if (gamesBuilt) return; gamesBuilt = true;
-        android.widget.LinearLayout content=binding.gamesContent; content.removeAllViews();
-        TextView heading=new TextView(this); heading.setText("Games & Results"); heading.setTextSize(28); heading.setTextColor(0xFF17213D); heading.setTypeface(null, android.graphics.Typeface.BOLD); heading.setPadding(0,12,0,22); content.addView(heading);
-        TextView tabs=new TextView(this); tabs.setText("University Games                         League Games"); tabs.setTextSize(17); tabs.setTextColor(0xFF17213D); tabs.setTypeface(null, android.graphics.Typeface.BOLD); tabs.setPadding(22,22,22,22); content.addView(tabs);
-        TextView filters=new TextView(this); filters.setText("All Sports     Basketball     Football"); filters.setTextSize(16); filters.setTextColor(0xFFF5662B); filters.setPadding(10,18,10,18); content.addView(filters);
-        addGameCard(content,"Men's Basketball","League Game","State Owls","84","Metro Hawks","78","WIN","Yesterday","Arena Hall A");
-        addGameCard(content,"Men's Football","University Game","State Owls","VS","Coastal FC","","UPCOMING","Tomorrow • 3:00 PM","Field B");
-        addGameCard(content,"Women's Volleyball","League Game","State Owls","1","Valley Bears","3","LOSS","Oct 14","State Arena");
-        restoreCards(content,"games",3);
+        android.widget.LinearLayout content=binding.gamesContent; content.setVisibility(View.INVISIBLE); content.removeAllViews();
+        TextView tabs=new TextView(this); tabs.setText("University Games                         League Games"); tabs.setTextSize(17); tabs.setTextColor(getColor(R.color.white)); tabs.setTypeface(null, android.graphics.Typeface.BOLD); tabs.setPadding(22,14,22,14); content.addView(tabs);
+        LinearLayout filters=new LinearLayout(this); filters.setOrientation(LinearLayout.HORIZONTAL); filters.setPadding(0,8,0,8); String[] sports={"All Sports","Basketball","Football","Volleyball","Rugby","Hockey","Swimming","Athletics","Martial Arts"}; for(String sport:sports){TextView chip=new TextView(this); chip.setText(sport); chip.setTextSize(15); chip.setTextColor(getColor(R.color.status_upcoming)); chip.setTypeface(null,android.graphics.Typeface.BOLD); chip.setPadding(12,10,12,10); chip.setOnClickListener(v->filterGames(content,((TextView)v).getText().toString())); filters.addView(chip,new LinearLayout.LayoutParams(-2,-2));} android.widget.HorizontalScrollView filterScroll=new android.widget.HorizontalScrollView(this); filterScroll.setHorizontalScrollBarEnabled(false); filterScroll.addView(filters); content.addView(filterScroll);
+        for (int i = 0; i < 5; i++) addEmptyGameCard(content);
+        restoreCards(content,"games",2);
         if (isAdmin()) { moveGameControlsAboveContent(); }
     }
 
     private void addGameCard(android.widget.LinearLayout parent,String sport,String type,String home,String homeScore,String away,String awayScore,String status,String date,String venue){
-        TextView card=new TextView(this); setGameText(card,sport,type,home,homeScore,away,awayScore,status,date,venue); card.setTextSize(17); card.setLineSpacing(3,1.0f); card.setTextColor(0xFF17213D); card.setPadding(24,22,18,22); android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable(); bg.setColor(0xFFFFFFFF); bg.setCornerRadius(24); bg.setStroke(1,0xFFE4E7EC); card.setBackground(bg); if(isAdmin()) card.setOnClickListener(v->editGameCard(card,sport,type,home,homeScore,away,awayScore,status,date,venue)); android.widget.LinearLayout.LayoutParams lp=new android.widget.LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,16,0,0); parent.addView(card,lp);
+        TextView card=new TextView(this); card.setTag(sport); setGameText(card,sport,type,home,homeScore,away,awayScore,status,date,venue); card.setTextSize(17); card.setLineSpacing(3,1.0f); card.setTextColor(getColor(R.color.white)); card.setGravity(android.view.Gravity.CENTER_VERTICAL); card.setMinHeight(220); card.setPadding(24,22,18,22); android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable(); bg.setColor(getColor(R.color.surfaceVariant)); bg.setCornerRadius(24); bg.setStroke(1,getColor(R.color.design_border)); card.setBackground(bg); if(isAdmin()) card.setOnClickListener(v->editGameCard(card,sport,type,home,homeScore,away,awayScore,status,date,venue)); android.widget.LinearLayout.LayoutParams lp=new android.widget.LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,12,0,0); parent.addView(card,lp);
     }
 
-    private void setGameText(TextView card,String sport,String type,String home,String hs,String away,String as,String status,String date,String venue){String value=sport+"  •  "+type+"\n\n"+home+"   "+hs+"  -  "+as+"   "+away+"\n\n"+status+"\n\n"+date+"  •  "+venue;android.text.SpannableString styled=new android.text.SpannableString(value);int statusStart=value.indexOf(status);int sportStart=value.indexOf(sport);styled.setSpan(new android.text.style.ForegroundColorSpan(0xFFF5662B),sportStart,sportStart+sport.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);styled.setSpan(new android.text.style.ForegroundColorSpan(status.equalsIgnoreCase("WIN")?0xFF42B883:status.equalsIgnoreCase("LOSS")?0xFFE05252:0xFFF5662B),statusStart,statusStart+status.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);card.setText(styled);}
+    private void addEmptyGameCard(android.widget.LinearLayout parent) {
+        TextView card = new TextView(this);
+        card.setTag("All Sports");
+        card.setMinHeight(220);
+        card.setPadding(24, 22, 18, 22);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(getColor(R.color.surfaceVariant)); bg.setCornerRadius(24);
+        bg.setStroke(1, getColor(R.color.design_border)); card.setBackground(bg);
+        if (isAdmin()) card.setOnClickListener(v -> editGameCard(card, "", "", "", "", "", "", "", "", ""));
+        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, 12, 0, 0); parent.addView(card, lp);
+    }
+
+    private void setGameText(TextView card,String sport,String type,String home,String hs,String away,String as,String status,String date,String venue){String value=sport+"  •  "+type+"\n\n"+home+"   "+hs+"  -  "+as+"   "+away+"\n\n"+status+"\n\n"+date+"  •  "+venue;android.text.SpannableString styled=new android.text.SpannableString(value);int statusStart=value.indexOf(status);int sportStart=value.indexOf(sport);styled.setSpan(new android.text.style.ForegroundColorSpan(getColor(R.color.status_upcoming)),sportStart,sportStart+sport.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);styled.setSpan(new android.text.style.ForegroundColorSpan(status.equalsIgnoreCase("WIN")?getColor(R.color.status_win):status.equalsIgnoreCase("LOSS")?getColor(R.color.status_loss):getColor(R.color.status_upcoming)),statusStart,statusStart+status.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);card.setText(styled);}
     private void moveGameControlsAboveContent(){View[] controls={binding.addGameButton,binding.deleteGameButton};for(View c:controls){if(c.getParent() instanceof android.view.ViewGroup)((android.view.ViewGroup)c.getParent()).removeView(c);binding.gamesContent.addView(c,Math.min(1,binding.gamesContent.getChildCount()));}}
-    private void editGameCard(TextView card,String sport,String type,String home,String hs,String away,String as,String status,String date,String venue){LinearLayout f=new LinearLayout(this);f.setOrientation(LinearLayout.VERTICAL);EditText[] e={field("Sport"),field("Game type"),field("Home team"),field("Home score"),field("Away team"),field("Away score"),field("Status"),field("Date / time"),field("Venue")};String[] v={sport,type,home,hs,away,as,status,date,venue};for(int i=0;i<e.length;i++){e[i].setText(v[i]);f.addView(e[i]);}new AlertDialog.Builder(this).setTitle("Edit game").setView(f).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{String[] n=new String[e.length];for(int i=0;i<e.length;i++)n[i]=e[i].getText().toString().trim();setGameText(card,n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8]);card.setOnClickListener(x->editGameCard(card,n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8]));}).show();}
+    private void editGameCard(TextView card,String sport,String type,String home,String hs,String away,String as,String status,String date,String venue){LinearLayout f=new LinearLayout(this);f.setOrientation(LinearLayout.VERTICAL);EditText[] e={field("Sport"),field("Game type"),field("Home team"),field("Home score"),field("Away team"),field("Away score"),field("Status"),field("Date / time"),field("Venue")};String[] v={sport,type,home,hs,away,as,status,date,venue};for(int i=0;i<e.length;i++){e[i].setText(v[i]);f.addView(e[i]);}new AlertDialog.Builder(this).setTitle("Edit game").setView(f).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{String[] n=new String[e.length];for(int i=0;i<e.length;i++)n[i]=e[i].getText().toString().trim();setGameText(card,n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8]);card.setOnClickListener(x->editGameCard(card,n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8]));persistCards(binding.gamesContent,"games");}).show();}
 
     private void showNewsPage() {
         binding.txtTitle.setVisibility(View.VISIBLE);
@@ -259,34 +295,44 @@ public class userDashboard extends AppCompatActivity {
         if (announcementsBuilt) return;
         announcementsBuilt = true;
         android.widget.LinearLayout content = binding.newsContent;
+        content.setVisibility(View.INVISIBLE);
         content.removeAllViews();
-        TextView heading = new TextView(this); heading.setText("Announcements"); heading.setTextSize(28); heading.setTextColor(getColor(com.example.linearlayout2.R.color.gray_800)); heading.setTypeface(null, android.graphics.Typeface.BOLD); heading.setPadding(0, 12, 0, 18); content.addView(heading);
-        EditText search = new EditText(this); search.setHint("⌕  Search announcements..."); search.setHintTextColor(0xFF737B8C); search.setTextColor(getColor(com.example.linearlayout2.R.color.gray_800)); search.setSingleLine(true); search.setTextSize(16); search.setBackgroundResource(com.example.linearlayout2.R.drawable.announcement_search_bg); content.addView(search, new android.widget.LinearLayout.LayoutParams(-1, 64));
+        TextView heading = new TextView(this); heading.setText("Announcements"); heading.setTextSize(28); heading.setTextColor(getColor(R.color.white)); heading.setTypeface(null, android.graphics.Typeface.BOLD); heading.setPadding(0, 12, 0, 18); content.addView(heading);
+        EditText search = new EditText(this); search.setHint("⌕  Search announcements..."); search.setHintTextColor(getColor(R.color.muted_text)); search.setTextColor(getColor(R.color.white)); search.setSingleLine(true); search.setTextSize(16); search.setBackgroundResource(com.example.linearlayout2.R.drawable.announcement_search_bg); content.addView(search, new android.widget.LinearLayout.LayoutParams(-1, 64));
         search.setOnEditorActionListener((v, actionId, event) -> false);
         search.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int b,int c){} public void onTextChanged(CharSequence s,int a,int b,int c){String q=s.toString().toLowerCase().trim();for(int i=2;i<content.getChildCount();i++){View item=content.getChildAt(i);item.setVisibility(q.isEmpty()||(item instanceof TextView&&((TextView)item).getText().toString().toLowerCase().contains(q))?View.VISIBLE:View.GONE);}} public void afterTextChanged(android.text.Editable e){}});
-        addAnnouncement(content, "RECRUITMENT", "Oct 15, 2024", "Varsity Basketball Tryouts Open", "Open tryouts for Men's and Women's basketball teams will commence next Wednesday. Registration is required in advance.");
-        addAnnouncement(content, "SCHEDULE CHANGE", "Oct 12, 2024", "Home Game Venue Relocation", "Due to scheduled hall maintenance, all upcoming volleyball home matches for the weekend will be shifted to Arena Hall B.");
-        addAnnouncement(content, "GENERAL", "Oct 10, 2024", "New Strength & Conditioning Coach", "The Athletic Department is thrilled to welcome Coach Alan Miller to lead our elite athlete conditioning programs.");
+        for (int i = 0; i < 4; i++) addEmptyNewsCard(content);
         restoreCards(content,"news",2);
     }
 
     private void addAnnouncement(android.widget.LinearLayout parent, String category, String date, String title, String details) {
-        TextView card = new TextView(this); setAnnouncementText(card, category, date, title, details); card.setTextSize(16); card.setLineSpacing(3, 1.0f); card.setPadding(24, 22, 18, 22); android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(); bg.setColor(0xFFFFFFFF); bg.setCornerRadius(24); bg.setStroke(1, 0xFFE4E7EC); card.setBackground(bg); if (isAdmin()) card.setOnClickListener(v -> editAnnouncement(card, category, date, title, details)); android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(-1, -2); lp.setMargins(0, 16, 0, 0); parent.addView(card, lp);
+        TextView card = new TextView(this); setAnnouncementText(card, category, date, title, details); card.setTextSize(16); card.setLineSpacing(3, 1.0f); card.setPadding(24, 22, 18, 22); android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(); bg.setColor(getColor(R.color.surfaceVariant)); bg.setCornerRadius(24); bg.setStroke(1, getColor(R.color.design_border)); card.setBackground(bg); if (isAdmin()) card.setOnClickListener(v -> editAnnouncement(card, category, date, title, details)); android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(-1, -2); lp.setMargins(0, 16, 0, 0); parent.addView(card, lp);
+    }
+
+    private void addEmptyNewsCard(android.widget.LinearLayout parent) {
+        TextView card = new TextView(this);
+        card.setMinHeight(190); card.setPadding(24, 22, 18, 22);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(getColor(R.color.surfaceVariant)); bg.setCornerRadius(24);
+        bg.setStroke(1, getColor(R.color.design_border)); card.setBackground(bg);
+        if (isAdmin()) card.setOnClickListener(v -> editAnnouncement(card, "", "", "", ""));
+        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, 16, 0, 0); parent.addView(card, lp);
     }
 
     private void setAnnouncementText(TextView card, String category, String date, String title, String details) {
         String value = category + "                                      " + date + "\n\n" + title + "\n\n" + details + "\n\nRead Full Details                                      →";
         android.text.SpannableString styled = new android.text.SpannableString(value);
         int titleStart = value.indexOf(title); int detailsStart = value.indexOf(details, titleStart + title.length());
-        styled.setSpan(new android.text.style.ForegroundColorSpan(0xFFF5662B), titleStart, titleStart + title.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        styled.setSpan(new android.text.style.ForegroundColorSpan(0xFF64748B), detailsStart, detailsStart + details.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        card.setText(styled); card.setTextColor(0xFF17213D);
+        styled.setSpan(new android.text.style.ForegroundColorSpan(getColor(R.color.status_upcoming)), titleStart, titleStart + title.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        styled.setSpan(new android.text.style.ForegroundColorSpan(getColor(R.color.muted_text)), detailsStart, detailsStart + details.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        card.setText(styled); card.setTextColor(getColor(R.color.white));
     }
 
     private void editAnnouncement(TextView card, String category, String date, String oldTitle, String oldDetails) {
         LinearLayout form = new LinearLayout(this); form.setOrientation(LinearLayout.VERTICAL); form.setPadding(24, 0, 24, 0);
         EditText categoryInput = field("Category"); categoryInput.setText(category); EditText dateInput = field("Announcement date"); dateInput.setText(date); EditText title = field("News title"); title.setText(oldTitle); EditText details = field("News details"); details.setText(oldDetails); details.setMinLines(4); form.addView(categoryInput); form.addView(dateInput); form.addView(title); form.addView(details);
-        new AlertDialog.Builder(this).setTitle("Edit announcement").setView(form).setNegativeButton("Cancel", null).setPositiveButton("Save", (d, w) -> { String newCategory=categoryInput.getText().toString().trim(); String newDate=dateInput.getText().toString().trim(); String newTitle=title.getText().toString().trim(); String newDetails=details.getText().toString().trim(); setAnnouncementText(card,newCategory,newDate,newTitle,newDetails); card.setOnClickListener(v -> editAnnouncement(card,newCategory,newDate,newTitle,newDetails)); }).show();
+        new AlertDialog.Builder(this).setTitle("Edit announcement").setView(form).setNegativeButton("Cancel", null).setPositiveButton("Save", (d, w) -> { String newCategory=categoryInput.getText().toString().trim(); String newDate=dateInput.getText().toString().trim(); String newTitle=title.getText().toString().trim(); String newDetails=details.getText().toString().trim(); setAnnouncementText(card,newCategory,newDate,newTitle,newDetails); card.setOnClickListener(v -> editAnnouncement(card,newCategory,newDate,newTitle,newDetails)); persistCards(binding.newsContent,"news"); }).show();
     }
 
     private void hideSportsCards() {
@@ -314,7 +360,7 @@ public class userDashboard extends AppCompatActivity {
         EditText input = new EditText(this); input.setHint("Enter title/details");
         new AlertDialog.Builder(this).setTitle(title).setView(input).setNegativeButton("Cancel", null).setPositiveButton("Save", (d, w) -> {
             if (input.getText().toString().trim().isEmpty()) return;
-            TextView item = new TextView(this); item.setText(input.getText().toString().trim()); item.setTextColor(getColor(com.example.linearlayout2.R.color.onSurface)); item.setTextSize(15); item.setPadding(16, 20, 16, 20); target.addView(item); Toast.makeText(this, title + " saved", Toast.LENGTH_SHORT).show();
+            TextView item = new TextView(this); item.setText(input.getText().toString().trim()); item.setTextColor(getColor(com.example.linearlayout2.R.color.onSurface)); item.setTextSize(15); item.setPadding(16, 20, 16, 20); target.addView(item); persistCards(target, target == binding.gamesContent ? "games" : "news"); if(target == binding.newsContent) NotificationHelper.notify(this,"New announcement",input.getText().toString().trim()); Toast.makeText(this, title + " saved", Toast.LENGTH_SHORT).show();
         }).show();
     }
 
@@ -324,7 +370,7 @@ public class userDashboard extends AppCompatActivity {
         form.addView(type); form.addView(teams); form.addView(time); form.addView(date); form.addView(venue);
         new AlertDialog.Builder(this).setTitle("Edit upcoming game").setView(form).setNegativeButton("Cancel", null).setPositiveButton("Save", (d, w) -> {
             String details = type.getText().toString().trim() + "\n" + teams.getText().toString().trim() + "\n" + date.getText().toString().trim() + " • " + time.getText().toString().trim() + " • " + venue.getText().toString().trim();
-            TextView item = new TextView(this); item.setText(details); item.setTextColor(getColor(com.example.linearlayout2.R.color.onSurface)); item.setTextSize(15); item.setPadding(16, 20, 16, 20); binding.gamesContent.addView(item); Toast.makeText(this, "Game saved", Toast.LENGTH_SHORT).show();
+            TextView item = new TextView(this); item.setText(details); item.setTextColor(getColor(com.example.linearlayout2.R.color.onSurface)); item.setTextSize(15); item.setPadding(16, 20, 16, 20); binding.gamesContent.addView(item); persistCards(binding.gamesContent, "games"); Toast.makeText(this, "Game saved", Toast.LENGTH_SHORT).show();
         }).show();
     }
 
@@ -336,21 +382,21 @@ public class userDashboard extends AppCompatActivity {
             LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL); card.setPadding(16, 20, 16, 20);
             TextView heading = new TextView(this); heading.setText(title.getText().toString().trim()); heading.setTextColor(getColor(com.example.linearlayout2.R.color.onSurface)); heading.setTextSize(16); heading.setTypeface(null, android.graphics.Typeface.BOLD);
             TextView body = new TextView(this); body.setText(details.getText().toString().trim()); body.setTextColor(getColor(com.example.linearlayout2.R.color.onSurfaceVariant)); body.setTextSize(13);
-            card.addView(heading); card.addView(body); card.setOnClickListener(v -> editNews()); binding.newsContent.addView(card); Toast.makeText(this, "News saved", Toast.LENGTH_SHORT).show();
+            card.addView(heading); card.addView(body); card.setOnClickListener(v -> editNews()); binding.newsContent.addView(card); persistCards(binding.newsContent, "news"); Toast.makeText(this, "News saved", Toast.LENGTH_SHORT).show();
         }).show();
     }
 
     private EditText field(String hint) {
         EditText input = new EditText(this);
         input.setHint(hint);
-        input.setHintTextColor(0xFF999999);
-        input.setTextColor(getColor(com.example.linearlayout2.R.color.gray_800));
+        input.setHintTextColor(getColor(R.color.muted_text));
+        input.setTextColor(getColor(R.color.white));
         input.setPadding(0, 8, 0, 8);
         return input;
     }
 
     private void deleteContent(android.widget.LinearLayout target) {
-        new AlertDialog.Builder(this).setTitle("Delete item?").setMessage("Remove the latest item from this tab?").setNegativeButton("Cancel", null).setPositiveButton("Delete", (d, w) -> { if (target.getChildCount() > 2) target.removeViewAt(target.getChildCount() - 1); else if (target.getChildCount() > 1) target.removeViewAt(1); Toast.makeText(this, "Item deleted", Toast.LENGTH_SHORT).show(); }).show();
+        new AlertDialog.Builder(this).setTitle("Delete item?").setMessage("Remove the latest item from this tab?").setNegativeButton("Cancel", null).setPositiveButton("Delete", (d, w) -> { if (target.getChildCount() > 2) target.removeViewAt(target.getChildCount() - 1); else if (target.getChildCount() > 1) target.removeViewAt(1); persistCards(target, target == binding.gamesContent ? "games" : "news"); Toast.makeText(this, "Item deleted", Toast.LENGTH_SHORT).show(); }).show();
     }
 
     private void buildFeaturedGames() {

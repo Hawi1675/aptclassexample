@@ -36,6 +36,7 @@ public class SportRepository {
         playerData.put("Playing Position", player.getPosition());
         playerData.put("Gender", player.getGender());
         playerData.put("school", player.getSchool());
+        playerData.put("height", player.getHeight() == null ? "" : player.getHeight());
         playerData.put("gamesPlayed", player.getGamesPlayed());
         playerData.put("pointsAvg", player.getPointsAvg());
         playerData.put("reboundsAvg", player.getReboundsAvg());
@@ -88,10 +89,14 @@ public class SportRepository {
     }
 
     public Task<Void> updatePlayerDetails(String id, String name, String position, String school) {
+        return updatePlayerDetails(id, name, position, school, "");
+    }
+    public Task<Void> updatePlayerDetails(String id, String name, String position, String school, String height) {
         Map<String, Object> updates = new HashMap<>();
         updates.put("Player Name", name);
         updates.put("Playing Position", position);
         updates.put("school", school);
+        updates.put("height", height);
         return firestore.collection(getPlayersCollection()).document(id).update(updates);
     }
 

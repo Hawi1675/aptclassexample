@@ -68,6 +68,8 @@
                 tools:text="Forward"
                 android:textSize="14sp"
                 android:textColor="@color/muted_text" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="  Height: " android:textColor="@color/primary" android:textSize="14sp" />
+            <TextView android:id="@+id/playerHeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="N/A" android:textColor="@color/muted_text" android:textSize="14sp" />
 
             <TextView
                 android:layout_width="wrap_content"
